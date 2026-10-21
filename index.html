@@ -25,14 +25,19 @@
     <!-- THEME COLOR -->
     <meta
       name="theme-color"
-      content="#f8fafc"
+      content="#faf8f4"
       media="(prefers-color-scheme: light)" />
     <meta
       name="theme-color"
       content="#030712"
       media="(prefers-color-scheme: dark)" />
 
-    <!-- Styles -->
+    <!-- Styles & Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet" />
     <link rel="stylesheet" href="style.css" />
 
     <!-- SEO tags -->
@@ -103,16 +108,46 @@
     <!-- ============================================================
      LOADING SCREEN
      ============================================================ -->
-    <div class="loader-overlay" id="loader">
-      <div class="loader-container">
-        <div class="loader-spinner"></div>
-        <p class="loader-text">
-          Loading <span class="loader-progress">0</span>%
-        </p>
-        <div class="loader-bar">
-          <div class="loader-progress-bar"></div>
-        </div>
+    <div id="loader" class="grain">
+      <div class="glow-bg pointer-events-none absolute inset-0"></div>
+      <div class="loader-chars relative flex flex-wrap justify-center px-6">
+        <span class="loader-word loader-word-main">
+          <span class="loader-char" style="animation-delay: 0s">K</span>
+          <span class="loader-char" style="animation-delay: 0.06s">A</span>
+          <span class="loader-char" style="animation-delay: 0.12s">T</span>
+          <span class="loader-char" style="animation-delay: 0.18s">A</span>
+          <span class="loader-char" style="animation-delay: 0.24s">K</span>
+          <span class="loader-char" style="animation-delay: 0.3s">A</span>
+          <span class="loader-char" style="animation-delay: 0.36s">M</span>
+        </span>
+        <span class="loader-spacer">&nbsp;</span>
+        <span class="loader-word loader-word-accent">
+          <span class="loader-char" style="animation-delay: 0.48s">B</span>
+          <span class="loader-char" style="animation-delay: 0.54s">H</span>
+          <span class="loader-char" style="animation-delay: 0.6s">A</span>
+          <span class="loader-char" style="animation-delay: 0.66s">R</span>
+          <span class="loader-char" style="animation-delay: 0.72s">G</span>
+          <span class="loader-char" style="animation-delay: 0.78s">A</span>
+          <span class="loader-char" style="animation-delay: 0.84s">V</span>
+        </span>
       </div>
+      <div class="loader-progress-wrap relative mt-8 flex w-[min(78vw,22rem)] items-center gap-4">
+        <div class="loader-track h-px flex-1 overflow-hidden">
+          <div
+            id="loader-bar"
+            class="h-full origin-left"
+            style="transform: scaleX(0)"></div>
+        </div>
+        <span
+          id="loader-pct"
+          class="font-mono text-xs tabular-nums"
+          >000</span
+        >
+      </div>
+      <p
+        class="loader-subtitle relative mt-4 font-mono text-[0.65rem] uppercase tracking-[0.35em]">
+        Portfolio
+      </p>
     </div>
 
     <div class="ambient-gradient" aria-hidden="true"></div>
@@ -498,11 +533,11 @@
               </div>
               <div class="about-stats">
                 <div class="stat-card">
-                  <div class="stat-num">3+</div>
+                  <div class="stat-num">5+</div>
                   <div class="stat-label">Projects</div>
                 </div>
                 <div class="stat-card">
-                  <div class="stat-num">4+</div>
+                  <div class="stat-num">9+</div>
                   <div class="stat-label">Certifications</div>
                 </div>
                 <div class="stat-card">
@@ -1052,6 +1087,179 @@
           </div>
 
           <div class="certs-grid">
+            <!-- AWS Certified Cloud Practitioner -->
+            <div class="cert-card reveal">
+              <div class="cert-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                  <path d="M2 17l10 5 10-5" />
+                  <path d="M2 12l10 5 10-5" />
+                </svg>
+              </div>
+              <div class="cert-title">AWS Certified Cloud Practitioner</div>
+              <div class="cert-meta">
+                <span class="cert-issuer">AWS</span>
+                <span class="cert-date">Sep 2026</span>
+                <span class="cert-exp">Exp: Sep 2029</span>
+              </div>
+              <div class="cert-id">ID: 4157cfcd6f774c2c9343686c240c3094</div>
+              <div class="cert-actions">
+                <button
+                  class="cert-btn"
+                  data-modal="AWS Certified Cloud Practitioner"
+                  data-pdf="./assets/cirtifications/AWS_Certified_Cloud_Practitioner.pdf">
+                  <svg viewBox="0 0 24 24">
+                    <path
+                      d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                    <polyline points="14 2 14 8 20 8" />
+                  </svg>
+                  Preview
+                </button>
+                <a
+                  class="cert-btn cert-btn-secondary"
+                  href="https://cp.certmetrics.com/amazon/en/public/verify/credential/4157cfcd6f774c2c9343686c240c3094"
+                  target="_blank"
+                  rel="noopener noreferrer">
+                  <svg viewBox="0 0 24 24">
+                    <path
+                      d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                    <polyline points="15 3 21 3 21 9" />
+                    <line x1="10" y1="14" x2="21" y2="3" />
+                  </svg>
+                  Verify
+                </a>
+              </div>
+            </div>
+
+            <!-- Frontend Developer (React) Certificate -->
+            <div class="cert-card reveal">
+              <div class="cert-icon">
+                <svg viewBox="0 0 24 24">
+                  <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                  <polyline points="2 17 12 22 22 17" />
+                  <polyline points="2 12 12 17 22 12" />
+                </svg>
+              </div>
+              <div class="cert-title">Frontend Developer (React) Certificate</div>
+              <div class="cert-meta">
+                <span class="cert-issuer">HackerRank</span>
+                <span class="cert-date">Sep 2026</span>
+              </div>
+              <div class="cert-id">ID: 4ce5a64de52f</div>
+              <div class="cert-actions">
+                <button
+                  class="cert-btn"
+                  data-modal="Frontend Developer (React) Certificate"
+                  data-pdf="./assets/cirtifications/Frontend_Developer_React_Certificate.pdf">
+                  <svg viewBox="0 0 24 24">
+                    <path
+                      d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                    <polyline points="14 2 14 8 20 8" />
+                  </svg>
+                  Preview
+                </button>
+                <a
+                  class="cert-btn cert-btn-secondary"
+                  href="https://www.hackerrank.com/certificates/4ce5a64de52f"
+                  target="_blank"
+                  rel="noopener noreferrer">
+                  <svg viewBox="0 0 24 24">
+                    <path
+                      d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                    <polyline points="15 3 21 3 21 9" />
+                    <line x1="10" y1="14" x2="21" y2="3" />
+                  </svg>
+                  Verify
+                </a>
+              </div>
+            </div>
+
+            <!-- Java Developer Certification -->
+            <div class="cert-card reveal">
+              <div class="cert-icon">
+                <svg viewBox="0 0 24 24">
+                  <circle cx="12" cy="8" r="6" />
+                  <path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11" />
+                </svg>
+              </div>
+              <div class="cert-title">Java Developer Certification</div>
+              <div class="cert-meta">
+                <span class="cert-issuer">Infosys Springboard</span>
+                <span class="cert-date">Sep 2026</span>
+              </div>
+              <div class="cert-id">ID: 9e45cea3-ccf2-4bdb-94c0-7ab3e915e13e</div>
+              <div class="cert-actions">
+                <button
+                  class="cert-btn"
+                  data-modal="Java Developer Certification"
+                  data-pdf="./assets/cirtifications/Java_Developer_Certification_Infosys.pdf">
+                  <svg viewBox="0 0 24 24">
+                    <path
+                      d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                    <polyline points="14 2 14 8 20 8" />
+                  </svg>
+                  Preview
+                </button>
+                <a
+                  class="cert-btn cert-btn-secondary"
+                  href="https://infyspringboard.onwingspan.com/public-assets/infosysheadstart/cert/lex_auth_013193384540020736264_shared/9e45cea3-ccf2-4bdb-94c0-7ab3e915e13e.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer">
+                  <svg viewBox="0 0 24 24">
+                    <path
+                      d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                    <polyline points="15 3 21 3 21 9" />
+                    <line x1="10" y1="14" x2="21" y2="3" />
+                  </svg>
+                  Original Link
+                </a>
+              </div>
+            </div>
+
+            <!-- SQL (Intermediate) Certificate -->
+            <div class="cert-card reveal">
+              <div class="cert-icon">
+                <svg viewBox="0 0 24 24">
+                  <ellipse cx="12" cy="5" rx="9" ry="3" />
+                  <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" />
+                  <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
+                </svg>
+              </div>
+              <div class="cert-title">SQL (Intermediate) Certificate</div>
+              <div class="cert-meta">
+                <span class="cert-issuer">HackerRank</span>
+                <span class="cert-date">Jul 2026</span>
+              </div>
+              <div class="cert-id">ID: 9c15a0372017</div>
+              <div class="cert-actions">
+                <button
+                  class="cert-btn"
+                  data-modal="SQL (Intermediate) Certificate"
+                  data-pdf="./assets/cirtifications/SQL_Intermediate_Certificate.pdf">
+                  <svg viewBox="0 0 24 24">
+                    <path
+                      d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                    <polyline points="14 2 14 8 20 8" />
+                  </svg>
+                  Preview
+                </button>
+                <a
+                  class="cert-btn cert-btn-secondary"
+                  href="https://www.hackerrank.com/certificates/9c15a0372017"
+                  target="_blank"
+                  rel="noopener noreferrer">
+                  <svg viewBox="0 0 24 24">
+                    <path
+                      d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                    <polyline points="15 3 21 3 21 9" />
+                    <line x1="10" y1="14" x2="21" y2="3" />
+                  </svg>
+                  Verify
+                </a>
+              </div>
+            </div>
+
+            <!-- Web Dev Intern at R.K.InfoSystems -->
             <div class="cert-card reveal">
               <div class="cert-icon">
                 <svg viewBox="0 0 24 24">

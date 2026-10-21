@@ -446,111 +446,37 @@ function initImageFallback() {
 }
 
 /* ============================================================
-   LOADING SCREEN
+   LOADING SCREEN (Initial Typography & Progress Bar Animation)
    ============================================================ */
 function initLoader() {
   const loader = document.getElementById("loader");
+  const loaderBar = document.getElementById("loader-bar");
+  const loaderPct = document.getElementById("loader-pct");
   if (!loader) return;
 
-  const progressText = loader.querySelector(".loader-progress");
-  const progressBar = loader.querySelector(".loader-progress-bar");
+  document.body.style.overflow = "hidden";
+  const start = performance.now();
+  const duration = 1500;
 
-  const criticalImageSources = [
-    ...new Set(
-      Array.from(document.querySelectorAll("img[data-loader-critical]"))
-        .map((img) => img.currentSrc || img.getAttribute("src") || "")
-        .filter(Boolean),
-    ),
-  ];
-  const criticalDocumentSources = [
-    ...new Set(
-      Array.from(document.querySelectorAll("[data-loader-critical-doc]"))
-        .map(
-          (el) => el.getAttribute("data-pdf") || el.getAttribute("href") || "",
-        )
-        .filter(Boolean),
-    ),
-  ];
-  const criticalAssets = [
-    ...criticalImageSources.map((src) => ({ type: "image", src })),
-    ...criticalDocumentSources.map((src) => ({ type: "document", src })),
-  ];
+  function tick(now) {
+    const p = Math.min(1, (now - start) / duration);
+    const eased = 1 - Math.pow(1 - p, 3);
+    const pct = Math.round(eased * 100);
 
-  let loadedCount = 0;
-  const totalAssets = criticalAssets.length;
+    if (loaderBar) loaderBar.style.transform = `scaleX(${eased})`;
+    if (loaderPct) loaderPct.textContent = String(pct).padStart(3, "0");
 
-  function updateProgress() {
-    const percentage = totalAssets
-      ? Math.round((loadedCount / totalAssets) * 100)
-      : 100;
-    progressText.textContent = percentage;
-    progressBar.style.width = percentage + "%";
-  }
-
-  function fadeOutLoader() {
-    loader.classList.add("fadeOut");
-    setTimeout(() => {
-      loader.style.display = "none";
-    }, 600);
-  }
-
-  function markAssetSettled() {
-    loadedCount += 1;
-    updateProgress();
-    if (loadedCount >= totalAssets) {
-      fadeOutLoader();
+    if (p < 1) {
+      requestAnimationFrame(tick);
+    } else {
+      setTimeout(() => {
+        loader.classList.add("is-done");
+        document.body.style.overflow = "";
+      }, 320);
     }
   }
 
-  function waitForImage(src) {
-    return new Promise((resolve) => {
-      const img = new Image();
-      const finish = () => resolve();
-
-      img.addEventListener("load", finish, { once: true });
-      img.addEventListener("error", finish, { once: true });
-      img.src = src;
-
-      if (img.complete) {
-        finish();
-      }
-    });
-  }
-
-  function waitForDocument(src) {
-    return new Promise((resolve) => {
-      const frame = document.createElement("iframe");
-      const finish = () => {
-        window.clearTimeout(fallbackTimer);
-        frame.remove();
-        resolve();
-      };
-
-      const fallbackTimer = window.setTimeout(finish, 5000);
-
-      frame.addEventListener("load", finish, { once: true });
-      frame.addEventListener("error", finish, { once: true });
-      frame.src = src;
-      frame.style.position = "absolute";
-      frame.style.width = "0";
-      frame.style.height = "0";
-      frame.style.border = "0";
-      frame.style.visibility = "hidden";
-      document.body.appendChild(frame);
-    });
-  }
-
-  if (!totalAssets) {
-    fadeOutLoader();
-    return;
-  }
-
-  criticalAssets.forEach((asset) => {
-    const loader = asset.type === "document" ? waitForDocument : waitForImage;
-    loader(asset.src).then(markAssetSettled);
-  });
-
-  updateProgress();
+  requestAnimationFrame(tick);
 }
 
 /* ============================================================
