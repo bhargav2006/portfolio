@@ -22,22 +22,35 @@
       name="keywords"
       content="Katakam Bhargav, Full Stack Developer, Portfolio, Java, Python, React, Node.js, Web Developer" />
 
-    <!-- THEME COLOR -->
+    <!-- THEME COLOR & ANTI-FOUC INITIALIZER -->
     <meta
       name="theme-color"
-      content="#faf8f4"
+      content="#F6F8F5"
       media="(prefers-color-scheme: light)" />
     <meta
       name="theme-color"
-      content="#030712"
+      content="#071118"
       media="(prefers-color-scheme: dark)" />
+    <script>
+      (function() {
+        try {
+          var saved = localStorage.getItem("theme");
+          var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+          var theme = saved === "dark" || saved === "light" ? saved : (prefersDark ? "dark" : "light");
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.setAttribute("data-theme", theme);
+        } catch(e) {}
+      })();
+    </script>
 
-    <!-- Styles & Fonts -->
+    <!-- Styles & Fonts (Optimized for Fast Initial Paint & Slow Networks) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Poppins:wght@600;700;800&display=swap"
       rel="stylesheet" />
+    <link rel="preload" as="image" href="./assets/IMG_7926.webp" type="image/webp" />
+    <link rel="stylesheet" href="theme.css" />
     <link rel="stylesheet" href="style.css" />
 
     <!-- SEO tags -->
@@ -161,13 +174,18 @@
         href="#home"
         aria-label="Go to home">
         <div class="mobile-profile-img">
-          <img
-            src="./assets/IMG_7926.png"
-            loading="eager"
-            fetchpriority="high"
-            data-loader-critical="profile"
-            data-fallback='<div class="mobile-profile-initials">KB</div>'
-            alt="Katakam Bhargav" />
+          <picture>
+            <source srcset="./assets/IMG_7926.webp" type="image/webp" />
+            <img
+              src="./assets/IMG_7926.png"
+              width="36"
+              height="36"
+              loading="eager"
+              fetchpriority="high"
+              data-loader-critical="profile"
+              data-fallback='<div class="mobile-profile-initials">KB</div>'
+              alt="Katakam Bhargav" />
+          </picture>
         </div>
         <span class="mobile-name">Katakam Bhargav</span>
       </a>
@@ -242,13 +260,18 @@
         <!-- Profile -->
         <div class="sidebar-profile">
           <div class="profile-img-wrap">
-            <img
-              src="./assets/IMG_7926.png"
-              loading="eager"
-              fetchpriority="high"
-              data-loader-critical="profile"
-              data-fallback='<div class="profile-initials">KB</div>'
-              alt="Katakam Bhargav" />
+            <picture>
+              <source srcset="./assets/IMG_7926.webp" type="image/webp" />
+              <img
+                src="./assets/IMG_7926.png"
+                width="90"
+                height="90"
+                loading="eager"
+                fetchpriority="high"
+                data-loader-critical="profile"
+                data-fallback='<div class="profile-initials">KB</div>'
+                alt="Katakam Bhargav" />
+            </picture>
           </div>
           <div class="sidebar-name">Katakam Bhargav</div>
           <div class="sidebar-title">Full Stack Developer</div>
@@ -412,13 +435,18 @@
             </div>
             <div class="hero-photo-wrap">
               <div class="hero-photo">
-                <img
-                  src="./assets/IMG_7926.png"
-                  loading="eager"
-                  fetchpriority="high"
-                  data-loader-critical="profile"
-                  data-fallback='<div class="hero-photo-initials">KB</div>'
-                  alt="Katakam Bhargav" />
+                <picture>
+                  <source srcset="./assets/IMG_7926.webp" type="image/webp" />
+                  <img
+                    src="./assets/IMG_7926.png"
+                    width="280"
+                    height="280"
+                    loading="eager"
+                    fetchpriority="high"
+                    data-loader-critical="profile"
+                    data-fallback='<div class="hero-photo-initials">KB</div>'
+                    alt="Katakam Bhargav" />
+                </picture>
               </div>
               <div class="hero-photo-decoration"></div>
             </div>
@@ -523,13 +551,17 @@
 
             <div class="about-img-col reveal">
               <div class="about-photo">
-                <img
-                  src="./assets/IMG_7926.png"
-                  loading="eager"
-                  fetchpriority="high"
-                  data-loader-critical="profile"
-                  data-fallback='<div class="about-photo-placeholder">KB</div>'
-                  alt="Katakam Bhargav portrait" />
+                <picture>
+                  <source srcset="./assets/IMG_7926.webp" type="image/webp" />
+                  <img
+                    src="./assets/IMG_7926.png"
+                    width="480"
+                    height="360"
+                    loading="lazy"
+                    decoding="async"
+                    data-fallback='<div class="about-photo-placeholder">KB</div>'
+                    alt="Katakam Bhargav portrait" />
+                </picture>
               </div>
               <div class="about-stats">
                 <div class="stat-card">
@@ -837,9 +869,16 @@
             <!-- Project 1 -->
             <div class="project-card reveal">
               <div class="project-img">
-                <img
-                  src="./assets/projects/mini-trello.png"
-                  alt="mini-Trello" />
+                <picture>
+                  <source srcset="./assets/projects/mini-trello.webp" type="image/webp" />
+                  <img
+                    src="./assets/projects/mini-trello.png"
+                    width="600"
+                    height="338"
+                    loading="lazy"
+                    decoding="async"
+                    alt="mini-Trello" />
+                </picture>
               </div>
               <div class="project-body">
                 <h3 class="project-title">mini-Trello</h3>
@@ -892,6 +931,10 @@
               <div class="project-img">
                 <img
                   src="https://github.com/bhargav2006/Personal-Budget-Tracker/blob/main/screenshots/dashboard_overview.png?raw=true"
+                  width="600"
+                  height="338"
+                  loading="lazy"
+                  decoding="async"
                   alt="Personal Budget Tracker" />
               </div>
               <div class="project-body">
@@ -942,7 +985,16 @@
             <!-- Project 3 -->
             <div class="project-card reveal">
               <div class="project-img">
-                <img src="./assets/projects/StocksApp.png" alt="StocksApp" />
+                <picture>
+                  <source srcset="./assets/projects/StocksApp.webp" type="image/webp" />
+                  <img
+                    src="./assets/projects/StocksApp.png"
+                    width="600"
+                    height="338"
+                    loading="lazy"
+                    decoding="async"
+                    alt="StocksApp" />
+                </picture>
               </div>
               <div class="project-body">
                 <h3 class="project-title">StocksApp</h3>
@@ -990,9 +1042,16 @@
             <!-- Project 4 -->
             <div class="project-card reveal">
               <div class="project-img">
-                <img
-                  src="./assets/projects/React_ToDo.png"
-                  alt="Simple React ToDo Application" />
+                <picture>
+                  <source srcset="./assets/projects/React_ToDo.webp" type="image/webp" />
+                  <img
+                    src="./assets/projects/React_ToDo.png"
+                    width="600"
+                    height="338"
+                    loading="lazy"
+                    decoding="async"
+                    alt="Simple React ToDo Application" />
+                </picture>
               </div>
               <div class="project-body">
                 <h3 class="project-title">Simple React ToDo Application</h3>
@@ -1039,9 +1098,16 @@
             <!-- Project 5 -->
             <div class="project-card reveal">
               <div class="project-img">
-                <img
-                  src="./assets/projects/ToDo_Backend.png"
-                  alt="ToDo Application Backend" />
+                <picture>
+                  <source srcset="./assets/projects/ToDo_Backend.webp" type="image/webp" />
+                  <img
+                    src="./assets/projects/ToDo_Backend.png"
+                    width="600"
+                    height="338"
+                    loading="lazy"
+                    decoding="async"
+                    alt="ToDo Application Backend" />
+                </picture>
               </div>
               <div class="project-body">
                 <h3 class="project-title">ToDo Application Backend</h3>

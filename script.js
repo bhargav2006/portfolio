@@ -1,39 +1,100 @@
 /* ============================================================
-   THEME TOGGLE
+   VERDANT SIGNAL — THEME CONTROLLER
    ============================================================ */
-(function () {
-  const saved = localStorage.getItem("theme");
-  const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-  const theme = saved || (prefersDark ? "dark" : "light");
-  document.documentElement.setAttribute("data-theme", theme);
-})();
+const THEME_COLORS = {
+  light: "#F6F8F5",
+  dark: "#071118"
+};
+
+function updateMetaThemeColor(theme) {
+  const color = THEME_COLORS[theme] || THEME_COLORS.light;
+  let meta = document.querySelector('meta[name="theme-color"]');
+  if (!meta) {
+    meta = document.createElement("meta");
+    meta.setAttribute("name", "theme-color");
+    document.head.appendChild(meta);
+  }
+  meta.setAttribute("content", color);
+}
+
+function getTheme() {
+  return document.documentElement.dataset.theme === "dark" ||
+    document.documentElement.getAttribute("data-theme") === "dark"
+    ? "dark"
+    : "light";
+}
+
+function setTheme(theme) {
+  const nextTheme = theme === "dark" ? "dark" : "light";
+  document.documentElement.dataset.theme = nextTheme;
+  document.documentElement.setAttribute("data-theme", nextTheme);
+  updateMetaThemeColor(nextTheme);
+
+  try {
+    localStorage.setItem("theme", nextTheme);
+  } catch (err) {
+    /* storage may be restricted */
+  }
+
+  updateThemeButtons(nextTheme);
+
+  window.dispatchEvent(
+    new CustomEvent("themechange", { detail: { theme: nextTheme } })
+  );
+}
+
+function toggleTheme() {
+  const current = getTheme();
+  const next = current === "dark" ? "light" : "dark";
+  setTheme(next);
+  return next;
+}
+
+function updateThemeButtons(currentTheme) {
+  const theme = currentTheme || getTheme();
+  const isDark = theme === "dark";
+  const btns = document.querySelectorAll(".theme-btn");
+
+  btns.forEach((btn) => {
+    btn.innerHTML = isDark
+      ? `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>`
+      : `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
+    btn.setAttribute(
+      "aria-label",
+      isDark ? "Switch to light mode" : "Switch to dark mode"
+    );
+  });
+}
 
 function initTheme() {
+  let saved = null;
+  try {
+    saved = localStorage.getItem("theme");
+  } catch (err) {}
+
+  if (saved === "dark" || saved === "light") {
+    setTheme(saved);
+  } else {
+    const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    setTheme(prefersDark ? "dark" : "light");
+  }
+
   const btns = document.querySelectorAll(".theme-btn");
-  function update() {
-    const isDark =
-      document.documentElement.getAttribute("data-theme") === "dark";
-    btns.forEach((btn) => {
-      btn.innerHTML = isDark
-        ? `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>`
-        : `<svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
-      btn.setAttribute(
-        "aria-label",
-        isDark ? "Switch to light mode" : "Switch to dark mode",
-      );
+  btns.forEach((btn) => {
+    btn.addEventListener("click", () => toggleTheme());
+  });
+
+  if (window.matchMedia) {
+    window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => {
+      let currentSaved = null;
+      try {
+        currentSaved = localStorage.getItem("theme");
+      } catch (err) {}
+      if (!currentSaved) {
+        setTheme(e.matches ? "dark" : "light");
+      }
     });
   }
-  update();
-  btns.forEach((btn) =>
-    btn.addEventListener("click", () => {
-      const isDark =
-        document.documentElement.getAttribute("data-theme") === "dark";
-      const next = isDark ? "light" : "dark";
-      document.documentElement.setAttribute("data-theme", next);
-      localStorage.setItem("theme", next);
-      update();
-    }),
-  );
 }
 
 /* ============================================================
@@ -405,26 +466,37 @@ function initSmoothScroll() {
 }
 
 /* ============================================================
-   AMBIENT BACKGROUND ROTATION
+   AMBIENT BACKGROUND ROTATION (Optimized for Mobile/Battery)
    ============================================================ */
 function initAmbientBackground() {
-  const root = document.documentElement;
+  // Disable high-frequency scroll calculations on small screens or reduced-motion
+  if (
+    window.innerWidth < 768 ||
+    (window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+  ) {
+    return;
+  }
 
+  const root = document.documentElement;
   let lastScroll = window.scrollY;
   let rotation = 0;
+  let ticking = false;
 
   window.addEventListener(
     "scroll",
     () => {
-      const currentScroll = window.scrollY;
-      const diff = currentScroll - lastScroll;
-
-      lastScroll = currentScroll;
-
-      // adjust speed
-      rotation += diff * 0.15;
-
-      root.style.setProperty("--ambient-rotation", rotation + "deg");
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          const currentScroll = window.scrollY;
+          const diff = currentScroll - lastScroll;
+          lastScroll = currentScroll;
+          rotation += diff * 0.12;
+          root.style.setProperty("--ambient-rotation", rotation.toFixed(1) + "deg");
+          ticking = false;
+        });
+        ticking = true;
+      }
     },
     { passive: true },
   );
@@ -446,7 +518,7 @@ function initImageFallback() {
 }
 
 /* ============================================================
-   LOADING SCREEN (Initial Typography & Progress Bar Animation)
+   LOADING SCREEN (Fast, Cross-Device, Slow-Network Resilient)
    ============================================================ */
 function initLoader() {
   const loader = document.getElementById("loader");
@@ -454,11 +526,40 @@ function initLoader() {
   const loaderPct = document.getElementById("loader-pct");
   if (!loader) return;
 
+  function dismissLoader() {
+    loader.classList.add("is-done");
+    document.body.style.overflow = "";
+  }
+
+  // Fast-track on slow networks or reduced-motion preference
+  const isReducedMotion =
+    window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const isSlowNetwork =
+    navigator.connection &&
+    (navigator.connection.saveData ||
+      /2g|slow-2g/.test(navigator.connection.effectiveType));
+
+  if (isReducedMotion || isSlowNetwork) {
+    dismissLoader();
+    return;
+  }
+
   document.body.style.overflow = "hidden";
   const start = performance.now();
-  const duration = 1500;
+  const duration = 750; // Snappy 750ms intro
+  let isDone = false;
+
+  function finish() {
+    if (isDone) return;
+    isDone = true;
+    if (loaderBar) loaderBar.style.transform = "scaleX(1)";
+    if (loaderPct) loaderPct.textContent = "100";
+    setTimeout(dismissLoader, 200);
+  }
 
   function tick(now) {
+    if (isDone) return;
     const p = Math.min(1, (now - start) / duration);
     const eased = 1 - Math.pow(1 - p, 3);
     const pct = Math.round(eased * 100);
@@ -469,14 +570,14 @@ function initLoader() {
     if (p < 1) {
       requestAnimationFrame(tick);
     } else {
-      setTimeout(() => {
-        loader.classList.add("is-done");
-        document.body.style.overflow = "";
-      }, 320);
+      finish();
     }
   }
 
   requestAnimationFrame(tick);
+
+  // Safety fallback: if anything hangs on slow devices, unblock within 1.2s max
+  setTimeout(finish, 1200);
 }
 
 /* ============================================================
