@@ -1,0 +1,33 @@
+# AI Agent folders & skills
+.agents/
+.agent/
+_agents/
+_agent/
+.augment/
+.claude/
+.codebuddy/
+.codewhale/
+.continue/
+.cursor/
+.factory/
+.gemini/
+.impeccable/
+.kilocode/
+.kiro/
+.opencode/
+.qoder/
+.roo/
+.trae/
+.warp/
+.windsurf/
+.qwen/
+.grok/
+.commandcode
+
+# GitHub Copilot / Agent subfolders
+.github/agents/
+.github/hooks/
+.github/prompts/
+.github/skills/
+
+skills-lock.json
