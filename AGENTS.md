@@ -64,3 +64,40 @@ Do not declare the task complete because the code compiles.
 Verify functionality, responsiveness, visual consistency,
 accessibility and build success before completion.
 Report any outstanding defects.
+
+## Mandatory File Editing Workflow
+
+For all project implementation tasks, prefer direct workspace file editing.
+
+### Preferred approach
+
+- Read and understand the relevant source files first.
+- Modify the actual project files directly using the IDE's native file-editing capabilities.
+- Use individual file edits or focused patch operations.
+- Keep changes visible, reviewable, and easy to understand.
+- Show the diff for modified files.
+
+### Avoid script-based file modifications
+
+- Do not create temporary JavaScript, Python, PowerShell, or shell scripts merely to modify project source files.
+- Do not create helper scripts in the Gemini or Antigravity application-data directory to edit project files.
+- Do not use Node.js, Python, or PowerShell one-liners to rewrite project files.
+- Do not use generated scripts for bulk search-and-replace operations when direct file edits are appropriate.
+
+### Terminal usage
+
+Use the terminal for:
+
+- Running the development server.
+- Installing dependencies.
+- Running tests.
+- Running lint and build commands.
+- Inspecting Git status and diffs.
+
+### Safety
+
+- Work directly inside the currently opened project workspace.
+- Never modify Gemini or Antigravity application data as a substitute for editing project files.
+- Do not create unnecessary temporary files.
+- If a script is genuinely necessary for a complex migration or repetitive transformation, explain why and ask for approval first.
+- Preserve existing project architecture and unrelated changes.

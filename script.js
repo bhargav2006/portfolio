@@ -171,18 +171,18 @@ function initTyping() {
 
   const roles = [
     "Full Stack Developer",
-    "Java & Spring Boot Engineer",
-    "MERN Stack Specialist",
-    "Cloud & REST API Builder"
+    "Dev",
+    "Data Analyst",
+    // "Java & Spring Boot Engineer",
+    // "MERN Stack Specialist",
+    "Tech Enthusiast"
   ];
   let roleIdx = 0;
   let charIdx = roles[0].length;
-  let deleting = false;
+  let deleting = true; // Start by backspacing initial "Full Stack Developer" after a brief pause
 
-  // The initial text "Full Stack Developer" is already in the DOM.
-  // Pause for 2.2 seconds before starting the deletion/cycling loop.
   function start() {
-    setTimeout(tick, 2200);
+    setTimeout(tick, 1600);
   }
 
   function tick() {
@@ -191,7 +191,7 @@ function initTyping() {
       el.textContent = current.slice(0, charIdx + 1);
       charIdx++;
       if (charIdx === current.length) {
-        setTimeout(tick, 2000);
+        setTimeout(tick, 1800);
         deleting = true;
         return;
       }

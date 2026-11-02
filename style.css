@@ -858,7 +858,15 @@ section {
   font-weight: 800;
   line-height: 1.08;
   letter-spacing: -0.035em;
-  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  background: linear-gradient(135deg, #0F766E 0%, #115E59 45%, #132422 90%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+[data-theme="light"] .hero-heading .name {
+  /* background: linear-gradient(135deg, #0F766E 0%, #115E59 45%, #132422 90%); */
+  background: linear-gradient(135deg, #163630 15%, #0F766E 65%, #2D8A74 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
