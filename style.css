@@ -268,18 +268,13 @@ body {
   animation: ambientFloat 20s ease-in-out infinite;
 }
 
-/* In light mode, hide ambient canvas so light mode is 100% preserved */
-.ambient-canvas {
-  display: none;
-}
-
 /* ============================================================
-   DARK MODE SCROLL-REACTIVE FLUID GRADIENT MESH CANVAS
-   - Stripe-inspired organic ambient fluid background
-   - 2D canvas with hardware-accelerated blur & lerped scroll reactivity
-   - 100% seamless: zero rectangular boundaries or edge banding
+   3D FLOWING LIGHT RIBBONS CANVAS (Dual Theme & Seamless Masking)
+   - Active in both dark (Obsidian & Forest) and light (Verdant Signal)
+   - Organic edge diffusion mask ensuring ribbons fade naturally beyond viewport
+   - Zero hard borders, zero rectangular clipping
    ============================================================ */
-[data-theme="dark"] .ambient-gradient {
+.ambient-gradient {
   position: fixed;
   inset: 0;
   width: 100vw;
@@ -295,30 +290,46 @@ body {
   contain: strict;
 }
 
-[data-theme="dark"] .ambient-canvas {
+.ambient-canvas {
   display: block;
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   pointer-events: none;
+  transform: translateZ(0);
+  will-change: transform;
+  /* Organic elliptical vignette mask so ribbon tips dissolve naturally beyond all edges */
+  mask-image: radial-gradient(ellipse 92% 88% at 50% 48%, black 55%, rgba(0, 0, 0, 0.7) 75%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 92% 88% at 50% 48%, black 55%, rgba(0, 0, 0, 0.7) 75%, transparent 100%);
+}
+
+[data-theme="dark"] .ambient-canvas {
   /* Crystal-clear 3D light ribbon fidelity with subtle optical bloom */
   filter: drop-shadow(0 0 24px rgba(66, 148, 106, 0.28)) saturate(118%);
   opacity: 0.98;
-  transform: translateZ(0);
-  will-change: transform;
+}
+
+[data-theme="light"] .ambient-canvas {
+  /* Botanical sage & conifer diffusion on warm parchment */
+  filter: drop-shadow(0 0 18px rgba(34, 120, 80, 0.15)) saturate(108%);
+  opacity: 0.88;
 }
 
 @media (max-width: 768px) {
   [data-theme="dark"] .ambient-canvas {
-    filter: blur(35px) saturate(110%);
-    opacity: 0.9;
+    filter: drop-shadow(0 0 16px rgba(66, 148, 106, 0.22)) saturate(112%);
+    opacity: 0.92;
+  }
+  [data-theme="light"] .ambient-canvas {
+    filter: drop-shadow(0 0 12px rgba(34, 120, 80, 0.12)) saturate(104%);
+    opacity: 0.84;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-theme="dark"] .ambient-canvas {
-    filter: blur(45px);
+  .ambient-canvas {
+    filter: blur(12px);
   }
 }
 
@@ -994,22 +1005,35 @@ section {
 
 .hero-photo-glow {
   position: absolute;
-  inset: -38px;
+  inset: -46px;
   border-radius: 50%;
-  background:
-    radial-gradient(circle at center, rgba(66, 148, 106, 0.38) 0%, rgba(50, 115, 80, 0.22) 38%, rgba(66, 148, 106, 0.08) 60%, transparent 75%),
-    radial-gradient(circle at 65% 35%, rgba(110, 231, 183, 0.18) 0%, transparent 50%),
-    radial-gradient(circle at 35% 75%, rgba(207, 163, 99, 0.08) 0%, transparent 55%);
-  filter: blur(32px);
+  filter: blur(34px);
   z-index: 0;
   pointer-events: none;
-  opacity: 0.9;
   transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
   animation: portraitAuraPulse 7s ease-in-out infinite alternate;
 }
 
+[data-theme="dark"] .hero-photo-glow {
+  background:
+    radial-gradient(circle at center, rgba(66, 148, 106, 0.40) 0%, rgba(40, 105, 72, 0.24) 40%, rgba(66, 148, 106, 0.08) 62%, transparent 76%),
+    radial-gradient(circle at 65% 32%, rgba(147, 220, 178, 0.22) 0%, transparent 52%),
+    radial-gradient(circle at 35% 72%, rgba(207, 163, 99, 0.10) 0%, transparent 55%);
+  opacity: 0.92;
+}
+
+[data-theme="light"] .hero-photo-glow {
+  display: block;
+  background:
+    radial-gradient(circle at center, rgba(34, 120, 80, 0.24) 0%, rgba(66, 148, 106, 0.14) 42%, rgba(34, 120, 80, 0.04) 62%, transparent 76%),
+    radial-gradient(circle at 65% 32%, rgba(110, 231, 183, 0.18) 0%, transparent 50%),
+    radial-gradient(circle at 35% 72%, rgba(197, 138, 42, 0.08) 0%, transparent 52%);
+  opacity: 0.85;
+}
+
 .hero-photo-wrap:hover .hero-photo-glow {
   opacity: 1;
+  transform: scale(1.08);
 }
 
 .hero-photo {
@@ -1017,32 +1041,49 @@ section {
   height: clamp(260px, 24vw, 300px);
   border-radius: 32px;
   overflow: hidden;
-  border: 1.5px solid rgba(255, 255, 255, 0.1);
-  box-shadow:
-    0 24px 48px -12px rgba(0, 0, 0, 0.65),
-    0 0 0 1px rgba(66, 148, 106, 0.22);
   position: relative;
   z-index: 1;
-  background: var(--color-surface);
   transition: transform var(--motion-standard), box-shadow var(--motion-standard);
 }
 
-.hero-photo-wrap:hover .hero-photo {
-  transform: translateY(-4px);
+[data-theme="dark"] .hero-photo {
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  background: var(--color-surface);
+  /* Multi-stop elevated ambient shadow stack */
   box-shadow:
-    0 32px 56px -12px rgba(0, 0, 0, 0.75),
-    0 0 0 1px rgba(66, 148, 106, 0.38);
+    0 4px 12px rgba(0, 0, 0, 0.40),
+    0 16px 36px -8px rgba(0, 0, 0, 0.65),
+    0 32px 64px -16px rgba(0, 0, 0, 0.80),
+    0 0 0 1px rgba(66, 148, 106, 0.25);
 }
 
-/* Light mode preservation for photo */
+[data-theme="dark"] .hero-photo-wrap:hover .hero-photo {
+  transform: translateY(-5px);
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.45),
+    0 24px 48px -8px rgba(0, 0, 0, 0.75),
+    0 40px 80px -16px rgba(0, 0, 0, 0.90),
+    0 0 0 1px rgba(66, 148, 106, 0.42);
+}
+
 [data-theme="light"] .hero-photo {
-  border: 3px solid var(--accent);
-  box-shadow: var(--shadow-lg), 0 0 0 8px var(--accent-soft);
-  border-radius: 24px;
+  border: 2px solid rgba(34, 120, 80, 0.20);
+  background: var(--color-surface);
+  /* Soft floating botanical shadow stack */
+  box-shadow:
+    0 4px 14px rgba(20, 50, 35, 0.08),
+    0 16px 36px -6px rgba(20, 50, 35, 0.14),
+    0 28px 56px -12px rgba(20, 50, 35, 0.12),
+    0 0 0 1px rgba(34, 120, 80, 0.15);
 }
 
-[data-theme="light"] .hero-photo-glow {
-  display: none;
+[data-theme="light"] .hero-photo-wrap:hover .hero-photo {
+  transform: translateY(-5px);
+  box-shadow:
+    0 8px 20px rgba(20, 50, 35, 0.10),
+    0 24px 48px -6px rgba(20, 50, 35, 0.18),
+    0 36px 72px -12px rgba(20, 50, 35, 0.16),
+    0 0 0 1px rgba(34, 120, 80, 0.30);
 }
 
 .hero-photo img {

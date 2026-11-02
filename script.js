@@ -511,13 +511,13 @@ function initSmoothScroll() {
 }
 
 /* ============================================================
-   HERO 3D FLOWING LIGHT RIBBONS ENGINE (Stripe-Inspired)
+   HERO 3D FLOWING LIGHT RIBBONS ENGINE (Dual Theme & Scroll Reaction)
    - Procedural 3D parametric spline trajectory with depth projection
-   - Layered multi-strand light ribbons with forest-green, emerald & gold optical sheen
-   - Dynamic twist, variable strand width, and speed differentials
-   - Interactive mouse & scroll parallax response
-   - Hero-focused: gracefully modulates and recedes as user scrolls into lower sections
-   - Fully optimized: 60fps render loop, pauses in light mode or background tab
+   - Both Dark (Obsidian & Forest) and Light (Verdant Signal botanical) themes
+   - Natural viewport bleed: ribbon domains extend beyond visible boundaries
+   - Dynamic scroll parting: ribbons gracefully separate outward to frame content
+   - Multi-strand light bundles with organic speed differentials and 3D twist
+   - 60fps render loop with battery-saving visibility throttling
    - Full reduced-motion accessibility support
    ============================================================ */
 function initAmbientBackground() {
@@ -564,99 +564,170 @@ function initAmbientBackground() {
         : 0;
   }
 
+  function getActiveTheme() {
+    return document.documentElement.dataset.theme === "light" ||
+      document.documentElement.getAttribute("data-theme") === "light"
+      ? "light"
+      : "dark";
+  }
+
   /*
-    Ribbon Bundle Definitions:
-    Each ribbon bundle represents a sculptural 3D stream of luminous fiber strands
-    sweeping across the hero plane from right (near profile image) through center-left.
+    Ribbon Palette Configurations:
+    - Dark: Obsidian & Forest (emerald, conifer pine, luminous mint & warm gold)
+    - Light: Verdant Signal (deep botanical conifer, rich sage, soft mint & champagne gold)
   */
-  const ribbonBundles = [
-    {
-      // Primary Brilliant Alpine Forest Ribbon (Dominant sweeping 3D arc)
-      strands: 32,
-      baseColor: { r: 66, g: 148, b: 106 }, // Rich forest green (#42946A)
-      highlightColor: { r: 167, g: 243, b: 208 }, // Brilliant luminous mint highlight (#A7F3D0)
-      goldColor: { r: 230, g: 185, b: 115 }, // Warm champagne/amber luster (#E6B973)
-      baseAlpha: 0.82,
-      speed: 0.00075,
-      twistSpeed: 0.0014,
-      spread: 90,
-      phaseOffset: 0,
-      pathFunc: (t, time, scrollP, mX, mY) => {
-        // Dramatic sweeping 3D curve arching across hero and profile zone
-        const p = t;
-        const x3d = (p - 0.48) * 2.3 + Math.sin(time * 0.45 + p * 3.2) * 0.22 + mX * 0.18;
-        const y3d = Math.sin(p * Math.PI * 1.15 + 0.25) * 0.92 - 0.12 + Math.cos(time * 0.35 + p * 2.6) * 0.15 - scrollP * 0.65 + mY * 0.15;
-        const z3d = 1.0 + Math.sin(p * Math.PI + time * 0.55) * 0.45;
-        return { x: x3d, y: y3d, z: z3d };
-      }
+  const THEME_PALETTES = {
+    dark: {
+      bgFill: "#0E1111",
+      bundles: [
+        {
+          strands: 34,
+          baseColor: { r: 66, g: 148, b: 106 }, // Forest green (#42946A)
+          highlightColor: { r: 167, g: 243, b: 208 }, // Luminous mint (#A7F3D0)
+          goldColor: { r: 230, g: 185, b: 115 }, // Warm champagne gold
+          baseAlpha: 0.85,
+          speed: 0.00075,
+          twistSpeed: 0.0013,
+          spread: 95,
+          phaseOffset: 0,
+          scrollPartDirection: 1 // Moves right & outward
+        },
+        {
+          strands: 26,
+          baseColor: { r: 42, g: 118, b: 82 }, // Deep emerald
+          highlightColor: { r: 110, g: 231, b: 183 },
+          goldColor: { r: 207, g: 163, b: 99 },
+          baseAlpha: 0.72,
+          speed: 0.00055,
+          twistSpeed: 0.00095,
+          spread: 115,
+          phaseOffset: 1.8,
+          scrollPartDirection: -1 // Moves left & outward
+        },
+        {
+          strands: 18,
+          baseColor: { r: 52, g: 130, b: 90 },
+          highlightColor: { r: 207, g: 163, b: 99 },
+          goldColor: { r: 220, g: 175, b: 105 },
+          baseAlpha: 0.58,
+          speed: 0.00042,
+          twistSpeed: 0.0007,
+          spread: 140,
+          phaseOffset: 3.5,
+          scrollPartDirection: 1.2
+        }
+      ]
     },
-    {
-      // Deep Emerald & Conifer Core Ribbon (Secondary interwoven depth beam)
-      strands: 24,
-      baseColor: { r: 42, g: 118, b: 82 }, // Deep emerald (#2A7652)
-      highlightColor: { r: 110, g: 231, b: 183 }, // Emerald glow
-      goldColor: { r: 207, g: 163, b: 99 },
-      baseAlpha: 0.70,
-      speed: 0.00055,
-      twistSpeed: 0.0010,
-      spread: 110,
-      phaseOffset: 1.8,
-      pathFunc: (t, time, scrollP, mX, mY) => {
-        const p = t;
-        const x3d = (p - 0.45) * 2.5 - Math.cos(time * 0.38 + p * 2.9) * 0.18 + mX * 0.12;
-        const y3d = Math.sin(p * Math.PI * 1.25 + 0.1) * 1.02 - 0.06 + Math.sin(time * 0.28 + p * 2.3) * 0.12 - scrollP * 0.80 + mY * 0.10;
-        const z3d = 0.78 + Math.cos(p * Math.PI * 1.2 + time * 0.45) * 0.38;
-        return { x: x3d, y: y3d, z: z3d };
-      }
-    },
-    {
-      // Ambient Luminous Halo Veil (Background fiber flow sweeping past profile picture)
-      strands: 18,
-      baseColor: { r: 52, g: 130, b: 90 },
-      highlightColor: { r: 207, g: 163, b: 99 }, // Champagne gold shimmer
-      goldColor: { r: 215, g: 175, b: 105 },
-      baseAlpha: 0.55,
-      speed: 0.00042,
-      twistSpeed: 0.0007,
-      spread: 135,
-      phaseOffset: 3.5,
-      pathFunc: (t, time, scrollP, mX, mY) => {
-        const p = t;
-        const x3d = (p - 0.52) * 2.6 + Math.sin(time * 0.30 + p * 2.1) * 0.24 + mX * 0.08;
-        const y3d = Math.sin(p * Math.PI + 0.45) * 1.10 - 0.18 + Math.cos(time * 0.22 + p * 1.9) * 0.16 - scrollP * 0.95 + mY * 0.06;
-        const z3d = 0.55 + Math.sin(p * Math.PI * 0.9 + time * 0.35) * 0.28;
-        return { x: x3d, y: y3d, z: z3d };
-      }
+    light: {
+      bgFill: "#F6F8F5",
+      bundles: [
+        {
+          strands: 34,
+          baseColor: { r: 28, g: 100, b: 68 }, // Deep botanical conifer
+          highlightColor: { r: 45, g: 135, b: 92 }, // Crisp sage-emerald
+          goldColor: { r: 180, g: 130, b: 50 }, // Rich warm amber
+          baseAlpha: 0.55,
+          speed: 0.00075,
+          twistSpeed: 0.0013,
+          spread: 95,
+          phaseOffset: 0,
+          scrollPartDirection: 1
+        },
+        {
+          strands: 26,
+          baseColor: { r: 35, g: 110, b: 76 },
+          highlightColor: { r: 55, g: 145, b: 102 },
+          goldColor: { r: 165, g: 120, b: 45 },
+          baseAlpha: 0.45,
+          speed: 0.00055,
+          twistSpeed: 0.00095,
+          spread: 115,
+          phaseOffset: 1.8,
+          scrollPartDirection: -1
+        },
+        {
+          strands: 18,
+          baseColor: { r: 50, g: 125, b: 88 },
+          highlightColor: { r: 180, g: 130, b: 50 },
+          goldColor: { r: 170, g: 125, b: 48 },
+          baseAlpha: 0.38,
+          speed: 0.00042,
+          twistSpeed: 0.0007,
+          spread: 140,
+          phaseOffset: 3.5,
+          scrollPartDirection: 1.2
+        }
+      ]
     }
-  ];
+  };
+
+  /*
+    Parametric 3D trajectories:
+    - Expanded domain (t from -0.2 to 1.2) ensures ribbons start far outside viewport boundaries.
+    - Scroll Parting Logic:
+      As user scrolls, scrollP introduces lateral separation (outward shift) and curvature relaxation,
+      clearing the central column for content reading while preserving subtle luminous flanking streams.
+  */
+  function getRibbonPoint(bundleIndex, t, time, scrollP, mX, mY) {
+    const p = t;
+
+    // Outward parting modulation: separates strands toward edges as scroll progresses
+    const partShift = scrollP * 0.75;
+    const scrollSpread = 1 + scrollP * 0.45;
+
+    if (bundleIndex === 0) {
+      // Primary Foreground Arch: swoops across right quadrant, parts rightward
+      const outwardX = partShift * 1.1;
+      const x3d = ((p - 0.48) * 2.8 + outwardX) * scrollSpread + Math.sin(time * 0.45 + p * 3.2) * 0.22 + mX * 0.16;
+      const y3d = Math.sin(p * Math.PI * 1.15 + 0.25) * 0.95 - 0.10 + Math.cos(time * 0.35 + p * 2.6) * 0.15 - scrollP * 0.55 + mY * 0.14;
+      const z3d = 1.0 + Math.sin(p * Math.PI + time * 0.55) * 0.45 + scrollP * 0.25;
+      return { x: x3d, y: y3d, z: z3d };
+    } else if (bundleIndex === 1) {
+      // Mid-Depth Conifer Ribbon: parts leftward to frame content
+      const outwardX = -partShift * 1.15;
+      const x3d = ((p - 0.45) * 3.0 + outwardX) * scrollSpread - Math.cos(time * 0.38 + p * 2.9) * 0.18 + mX * 0.12;
+      const y3d = Math.sin(p * Math.PI * 1.25 + 0.10) * 1.05 - 0.05 + Math.sin(time * 0.28 + p * 2.3) * 0.12 - scrollP * 0.65 + mY * 0.10;
+      const z3d = 0.80 + Math.cos(p * Math.PI * 1.2 + time * 0.45) * 0.38 + scrollP * 0.20;
+      return { x: x3d, y: y3d, z: z3d };
+    } else {
+      // Deep Ambient Wave passing behind profile portrait
+      const outwardX = partShift * 0.65;
+      const x3d = ((p - 0.52) * 3.2 + outwardX) * scrollSpread + Math.sin(time * 0.30 + p * 2.1) * 0.24 + mX * 0.08;
+      const y3d = Math.sin(p * Math.PI + 0.45) * 1.15 - 0.16 + Math.cos(time * 0.22 + p * 1.9) * 0.16 - scrollP * 0.75 + mY * 0.06;
+      const z3d = 0.58 + Math.sin(p * Math.PI * 0.9 + time * 0.35) * 0.28;
+      return { x: x3d, y: y3d, z: z3d };
+    }
+  }
 
   function renderScene(time = 0, scrollP = 0, mX = 0, mY = 0) {
     const cw = canvas.width;
     const ch = canvas.height;
     const centerX = cw * 0.5;
     const centerY = ch * 0.5;
-    const scale = Math.min(cw, ch) * 0.75;
+    const scale = Math.min(cw, ch) * 0.78;
 
-    // Deep Obsidian canvas foundation (#0E1111)
-    ctx.fillStyle = "#0E1111";
+    const theme = getActiveTheme();
+    const palette = THEME_PALETTES[theme];
+
+    // Background canvas canvas foundation
+    ctx.fillStyle = palette.bgFill;
     ctx.fillRect(0, 0, cw, ch);
 
-    // Dynamic Hero Fade: Ribbons are most vibrant in hero and gently recede during deeper scroll
-    const heroVisibility = Math.max(0, 1 - scrollP * 2.2);
-    if (heroVisibility <= 0.01) {
-      return;
-    }
+    // Continuous graceful scroll decay: ribbons maintain a persistent subtle ambient luster (floor of 0.28)
+    const ribbonVisibility = Math.max(0.28, 1 - scrollP * 0.85);
 
-    // Additive screen blend mode for pure 3D optical light ribbons
-    ctx.globalCompositeOperation = "screen";
+    // Composite mode: 'screen' in dark mode for luminous glow; 'source-over' with multiply/blend in light mode
+    ctx.globalCompositeOperation = theme === "dark" ? "screen" : "source-over";
 
-    const numSamples = 70; // High spline curve resolution
+    // High spline sampling resolution with extended range [-0.2 to 1.2] to guarantee no visible line start/ends
+    const numSamples = 72;
+    const tStart = -0.25;
+    const tEnd = 1.25;
+    const tSpan = tEnd - tStart;
 
-    for (let b = 0; b < ribbonBundles.length; b++) {
-      const bundle = ribbonBundles[b];
-      const bundleAlpha = bundle.baseAlpha * heroVisibility;
-      if (bundleAlpha <= 0.01) continue;
-
+    for (let b = 0; b < palette.bundles.length; b++) {
+      const bundle = palette.bundles[b];
+      const bundleAlpha = bundle.baseAlpha * ribbonVisibility;
       const strands = bundle.strands;
       const spread = bundle.spread * (cw / 1440);
 
@@ -672,16 +743,19 @@ function initAmbientBackground() {
           ? bundle.goldColor
           : (isHighlight ? bundle.highlightColor : bundle.baseColor);
 
-        // Generous, clearly visible strand alpha
-        const strandAlpha = (isHighlight ? 0.95 : (isGold ? 0.85 : 0.62)) * bundleAlpha;
-        const lineWidth = (isHighlight ? 3.0 : (isGold ? 2.2 : 1.6)) * DPR;
+        // Strand alpha based on theme and highlight tier
+        const alphaMultiplier = theme === "dark"
+          ? (isHighlight ? 0.95 : (isGold ? 0.85 : 0.62))
+          : (isHighlight ? 0.70 : (isGold ? 0.62 : 0.42));
+        const strandAlpha = alphaMultiplier * bundleAlpha;
+        const lineWidth = (isHighlight ? 2.8 : (isGold ? 2.0 : 1.4)) * DPR;
 
         ctx.beginPath();
         let isFirstPoint = true;
 
         for (let i = 0; i <= numSamples; i++) {
-          const t = i / numSamples;
-          const curvePt = bundle.pathFunc(t, time * bundle.speed, scrollP, mX, mY);
+          const t = tStart + (i / numSamples) * tSpan;
+          const curvePt = getRibbonPoint(b, t, time * bundle.speed, scrollP, mX, mY);
 
           // 3D twist along the ribbon spine
           const twistAngle = time * bundle.twistSpeed + t * Math.PI * 4 + bundle.phaseOffset;
@@ -711,13 +785,16 @@ function initAmbientBackground() {
         ctx.stroke();
       }
     }
-    // Soft Ambient Forest Vignette at bottom of viewport to blend into next sections
-    const vignetteGrad = ctx.createLinearGradient(0, ch * 0.75, 0, ch);
-    vignetteGrad.addColorStop(0, "rgba(14, 17, 17, 0)");
-    vignetteGrad.addColorStop(1, "rgba(14, 17, 17, 0.95)");
+
+    // Gentle bottom gradient veil to seamlessly transition canvas to subsequent page sections
+    const vignetteGrad = ctx.createLinearGradient(0, ch * 0.70, 0, ch);
+    const vignetteColor = theme === "dark" ? "14, 17, 17" : "246, 248, 245";
+    vignetteGrad.addColorStop(0, `rgba(${vignetteColor}, 0)`);
+    vignetteGrad.addColorStop(1, `rgba(${vignetteColor}, 0.92)`);
+
     ctx.globalCompositeOperation = "source-over";
     ctx.fillStyle = vignetteGrad;
-    ctx.fillRect(0, ch * 0.75, cw, ch * 0.25);
+    ctx.fillRect(0, ch * 0.70, cw, ch * 0.30);
   }
 
   // Animation Loop State
@@ -725,19 +802,12 @@ function initAmbientBackground() {
   let isRunning = false;
   let startTime = performance.now();
 
-  function isDarkTheme() {
-    return (
-      document.documentElement.dataset.theme === "dark" ||
-      document.documentElement.getAttribute("data-theme") === "dark"
-    );
-  }
-
   function loop(now) {
     if (!isRunning) return;
 
-    // Smooth scroll lerping (0.075 factor)
+    // Smooth scroll lerping (0.07 factor for buttery responsiveness)
     const diffScroll = targetScrollP - currentScrollP;
-    currentScrollP += diffScroll * 0.075;
+    currentScrollP += diffScroll * 0.07;
 
     // Smooth mouse parallax lerping (0.05 factor)
     mouseX += (targetMouseX - mouseX) * 0.05;
@@ -753,7 +823,6 @@ function initAmbientBackground() {
 
   function start() {
     if (isRunning) return;
-    if (!isDarkTheme()) return; // Pause completely in light mode
 
     if (isReducedMotion) {
       renderScene(1200, targetScrollP, 0, 0);
@@ -783,17 +852,15 @@ function initAmbientBackground() {
 
   function onMouseMove(e) {
     if (isReducedMotion) return;
-    // Normalized mouse [-1 to 1]
     targetMouseX = (e.clientX / window.innerWidth - 0.5) * 2;
     targetMouseY = (e.clientY / window.innerHeight - 0.5) * 2;
   }
 
   function handleThemeChange() {
-    if (isDarkTheme()) {
-      resize();
-      start();
-    } else {
-      stop();
+    // Seamless theme switch without resetting animation timer or halting loop
+    resize();
+    if (isReducedMotion) {
+      renderScene(1200, targetScrollP, 0, 0);
     }
   }
 
@@ -802,9 +869,8 @@ function initAmbientBackground() {
   calculateTargetScroll();
   currentScrollP = targetScrollP;
 
-  if (isDarkTheme()) {
-    start();
-  }
+  // Run in both themes!
+  start();
 
   // Event Listeners
   window.addEventListener("scroll", onScroll, { passive: true });
@@ -821,11 +887,11 @@ function initAmbientBackground() {
 
   window.addEventListener("themechange", handleThemeChange);
 
-  // Tab visibility: pause loop when tab is hidden to save battery
+  // Battery saver: pause only when tab is completely hidden
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) {
       stop();
-    } else if (isDarkTheme()) {
+    } else {
       start();
     }
   });
