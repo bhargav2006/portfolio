@@ -1,0 +1,234 @@
+/* ============================================================
+   VERDANT SIGNAL — Design Tokens v1.2.0
+   Palette: deep ink, saturated teal, slate teal, saffron, sea-glass, lilac and coral.
+   Dark mode foundation: #071118 canvas, #050D13 sidebar, #0C1A22 surface.
+   Passes WCAG AA across all text/action pairings.
+   ============================================================ */
+:root {
+  color-scheme: light;
+  --font-sans: "Inter", "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", SFMono-Regular, Consolas, "Liberation Mono", monospace;
+
+  /* Brand primitives */
+  --brand-primary: #0F766E;
+  --brand-primary-hover: #115E59;
+  --brand-primary-soft: #D9F1EC;
+  --brand-secondary: #315E67;
+  --brand-secondary-soft: #E1ECEC;
+  --brand-tertiary-swatch: #C58A2A;
+  --brand-tertiary-text-light: #8B5A00;
+  --brand-tertiary-soft: #F8E8C6;
+  --brand-accent-lilac: #8B83D8;
+  --brand-accent-coral: #E58B73;
+  --brand-dark-primary: #22A99A;
+  --brand-dark-secondary: #6DAFB9;
+  --brand-dark-tertiary: #D9A64B;
+
+  /* Semantic Light theme */
+  --color-background: #F6F8F5;
+  --color-surface: #FFFFFF;
+  --color-surface-raised: #FFFFFF;
+  --color-surface-sunken: #EAF0ED;
+  --color-sidebar: #F0F5F2;
+  --color-sidebar-border: #D6E1DD;
+  --color-text: #193238;
+  --color-text-muted: #53666A;
+  --color-text-subtle: #5B7072;
+  --color-border: #D6E1DD;
+  --color-control-border: #7C928C;
+
+  --color-primary: #0F766E;
+  --color-primary-hover: #115E59;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #D9F1EC;
+  --color-on-primary-container: #124F4A;
+
+  --color-secondary: #315E67;
+  --color-secondary-hover: #254B53;
+  --color-on-secondary: #FFFFFF;
+  --color-secondary-container: #E1ECEC;
+  --color-on-secondary-container: #203D43;
+
+  --color-tertiary: #8B5A00;
+  --color-tertiary-hover: #744A00;
+  --color-on-tertiary: #FFFFFF;
+  --color-tertiary-container: #F8E8C6;
+  --color-on-tertiary-container: #5D3F0A;
+
+  --color-accent-lilac: #7168C5;
+  --color-accent-coral: #A94E36;
+  --color-success: #217A50;
+  --color-success-bg: #E6F5EC;
+  --color-warning: #8B5A00;
+  --color-warning-bg: #FFF3D6;
+  --color-error: #B42332;
+  --color-error-bg: #FCEBEC;
+  --color-info: #245FC7;
+  --color-info-bg: #EAF2FF;
+  --color-focus: #245FC7;
+
+  --color-overlay: rgb(16 38 42 / 48%);
+  --shadow-card: 0 6px 24px rgb(25 50 56 / 6%);
+  --shadow-popover: 0 12px 32px rgb(25 50 56 / 12%);
+  --shadow-primary: 0 8px 24px rgb(15 118 110 / 18%);
+
+  /* Shared aliases & layout */
+  --bg: var(--color-background);
+  --bg-rgb: 246, 248, 245;
+  --bg2: var(--color-surface-sunken);
+  --text: var(--color-text);
+  --text2: var(--color-text-muted);
+  --text-subtle: var(--color-text-subtle);
+  --accent: var(--color-primary);
+  --accent2: var(--color-secondary);
+  --accent-soft: var(--color-primary-container);
+  --card-bg: var(--color-surface);
+  --card-border: var(--color-border);
+  --control-border: var(--color-control-border);
+  --sidebar-bg: var(--color-sidebar);
+  --sidebar-border: var(--color-sidebar-border);
+  --nav-active: var(--color-primary-container);
+  --nav-active-text: var(--color-on-primary-container);
+  --skill-bar-bg: var(--color-surface-sunken);
+  --tag-bg: var(--color-primary-container);
+  --tag-text: var(--color-on-primary-container);
+
+  /* Typography, spacing, radius */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 2rem;
+  --text-4xl: 2.5rem;
+  --text-hero: clamp(2.625rem, 5vw, 4.25rem);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-full: 9999px;
+  --radius-button: 10px;
+
+  --motion-fast: 180ms ease;
+  --motion-standard: 220ms ease;
+  --transition: var(--motion-standard);
+
+  --ambient-glow-1: rgb(15 118 110 / 10%);
+  --ambient-glow-2: rgb(49 94 103 / 8%);
+  --ambient-glow-3: rgb(139 131 216 / 5%);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  /* Deep blue-leaning ink surfaces with saturated teal accent */
+  --color-background: #071118;
+  --color-surface: #0C1A22;
+  --color-surface-raised: #11242D;
+  --color-surface-sunken: #040A10;
+  --color-sidebar: #050D13;
+  --color-sidebar-border: #182C36;
+
+  --color-text: #E8F2F0;
+  --color-text-muted: #A8BCBE;
+  --color-text-subtle: #93A9AC;
+  --color-border: #263D47;
+  --color-control-border: #587680;
+
+  --color-primary: #22A99A;
+  --color-primary-hover: #2AB9A7;
+  --color-on-primary: #041816;
+  --color-primary-container: #10312F;
+  --color-on-primary-container: #9AE6D8;
+
+  --color-secondary: #6DAFB9;
+  --color-secondary-hover: #82C0C8;
+  --color-on-secondary: #071820;
+  --color-secondary-container: #142D36;
+  --color-on-secondary-container: #B9E0E4;
+
+  --color-tertiary: #D9A64B;
+  --color-tertiary-hover: #E7B85E;
+  --color-on-tertiary: #171007;
+  --color-tertiary-container: #322714;
+  --color-on-tertiary-container: #F0CD83;
+
+  --color-accent-lilac: #B0A8F1;
+  --color-accent-coral: #F19A81;
+  --color-success: #79D6A1;
+  --color-success-bg: #102E24;
+  --color-warning: #F0C66E;
+  --color-warning-bg: #302612;
+  --color-error: #FFAAA7;
+  --color-error-bg: #2B161B;
+  --color-info: #8BB6FF;
+  --color-info-bg: #10243A;
+  --color-focus: #8BB6FF;
+
+  --color-overlay: rgb(0 0 0 / 68%);
+  --shadow-card: 0 8px 28px rgb(0 0 0 / 32%);
+  --shadow-popover: 0 14px 36px rgb(0 0 0 / 45%);
+  --shadow-primary: 0 8px 26px rgb(0 0 0 / 30%);
+
+  --bg: var(--color-background);
+  --bg-rgb: 7, 17, 24;
+  --bg2: var(--color-surface-sunken);
+  --text: var(--color-text);
+  --text2: var(--color-text-muted);
+  --text-subtle: var(--color-text-subtle);
+  --accent: var(--color-primary);
+  --accent2: var(--color-secondary);
+  --accent-soft: var(--color-primary-container);
+  --card-bg: var(--color-surface);
+  --card-border: var(--color-border);
+  --control-border: var(--color-control-border);
+  --sidebar-bg: var(--color-sidebar);
+  --sidebar-border: var(--color-sidebar-border);
+  --nav-active: var(--color-primary-container);
+  --nav-active-text: var(--color-on-primary-container);
+  --skill-bar-bg: var(--color-surface-raised);
+  --tag-bg: var(--color-primary-container);
+  --tag-text: var(--color-on-primary-container);
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.48);
+  --shadow-md: 0 4px 18px rgba(0, 0, 0, 0.48);
+  --shadow-lg: var(--shadow-popover);
+
+  --ambient-glow-1: rgb(34 169 154 / 9%);
+  --ambient-glow-2: rgb(65 139 160 / 7%);
+  --ambient-glow-3: rgb(139 131 216 / 4%);
+}
+
+html { background: var(--bg); color-scheme: light; }
+[data-theme="dark"] html, html[data-theme="dark"] { color-scheme: dark; }
+body { background: var(--bg); color: var(--text); font-family: var(--font-sans); line-height: 1.6; }
+.card { background: var(--card-bg); color: var(--text); border: 1px solid var(--card-border); border-radius: var(--radius-md); box-shadow: var(--shadow-card); }
+.button-primary { background: var(--color-primary); color: var(--color-on-primary); border: 1px solid transparent; border-radius: var(--radius-button); padding: 0.75rem 1.125rem; font-weight: 600; transition: background var(--motion-fast), transform var(--motion-fast); }
+.button-primary:hover { background: var(--color-primary-hover); }
+:where(a, button, input, textarea, select, [tabindex]):focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+  /* Preserve essential feedback transitions (opacity/colors) at a calm, non-vestibular 150ms */
+  :where(a, button, input, textarea, select, [role="button"], .theme-btn, .modal-box, .modal-overlay, [data-theme]) {
+    transition-duration: 150ms !important;
+  }
+}

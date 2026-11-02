@@ -29,7 +29,7 @@
       media="(prefers-color-scheme: light)" />
     <meta
       name="theme-color"
-      content="#071118"
+      content="#0E1111"
       media="(prefers-color-scheme: dark)" />
     <script>
       (function() {
@@ -49,7 +49,7 @@
     <link
       href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Poppins:wght@600;700;800&display=swap"
       rel="stylesheet" />
-    <link rel="preload" as="image" href="./assets/IMG_7926.webp" type="image/webp" />
+    <link rel="preload" as="image" href="./assets/Bhargav_Hero_img.webp" type="image/webp" />
     <link rel="stylesheet" href="theme.css" />
     <link rel="stylesheet" href="style.css" />
 
@@ -112,10 +112,10 @@
     <link
       rel="alternate icon"
       type="image/png"
-      href="https://bhargav2006.github.io/portfolio/assets/IMG_7926.png" />
+      href="https://bhargav2006.github.io/portfolio/assets/Bhargav_Hero_img.png" />
     <link
       rel="apple-touch-icon"
-      href="https://bhargav2006.github.io/portfolio/assets/IMG_7926.png" />
+      href="https://bhargav2006.github.io/portfolio/assets/Bhargav_Hero_img.png" />
   </head>
   <body>
     <!-- ============================================================
@@ -163,7 +163,11 @@
       </p>
     </div>
 
-    <div class="ambient-gradient" aria-hidden="true"></div>
+    <div class="ambient-gradient" aria-hidden="true">
+      <div class="ambient-layer ambient-layer-1"></div>
+      <div class="ambient-layer ambient-layer-2"></div>
+      <div class="ambient-layer ambient-layer-3"></div>
+    </div>
 
     <!-- ============================================================
      MOBILE NAVBAR
@@ -175,9 +179,9 @@
         aria-label="Go to home">
         <div class="mobile-profile-img">
           <picture>
-            <source srcset="./assets/IMG_7926.webp" type="image/webp" />
+            <source srcset="./assets/Bhargav_Hero_img.webp" type="image/webp" />
             <img
-              src="./assets/IMG_7926.png"
+              src="./assets/Bhargav_Hero_img.png"
               width="36"
               height="36"
               loading="eager"
@@ -261,9 +265,9 @@
         <div class="sidebar-profile">
           <div class="profile-img-wrap">
             <picture>
-              <source srcset="./assets/IMG_7926.webp" type="image/webp" />
+              <source srcset="./assets/Bhargav_Hero_img.webp" type="image/webp" />
               <img
-                src="./assets/IMG_7926.png"
+                src="./assets/Bhargav_Hero_img.png"
                 width="90"
                 height="90"
                 loading="eager"
@@ -396,7 +400,7 @@
          HERO SECTION
          ============================================================ -->
         <section id="home">
-          <div class="hero-glow"></div>
+          
           <div class="hero-inner">
             <div class="hero-text">
               <div class="hero-badge">
@@ -404,12 +408,12 @@
                 Welcome to my portfolio
               </div>
               <h1 class="hero-heading">
-                Hi, I'm<br />
+                <span class="hero-greeting">Hi, I'm</span>
                 <span class="name">Katakam Bhargav</span>
               </h1>
               <p class="hero-typing">
-                I'm a <span class="role" id="typed-text"></span
-                ><span class="cursor"></span>
+                I'm a <span class="role" id="typed-text">Full Stack Developer</span>
+                <span class="cursor"></span>
               </p>
               <p class="hero-desc">
                 I build modern, scalable web applications and RESTful APIs.
@@ -436,9 +440,9 @@
             <div class="hero-photo-wrap">
               <div class="hero-photo">
                 <picture>
-                  <source srcset="./assets/IMG_7926.webp" type="image/webp" />
+                  <source srcset="./assets/Bhargav_Hero_img.webp" type="image/webp" />
                   <img
-                    src="./assets/IMG_7926.png"
+                    src="./assets/Bhargav_Hero_img.png"
                     width="280"
                     height="280"
                     loading="eager"
@@ -448,7 +452,7 @@
                     alt="Katakam Bhargav" />
                 </picture>
               </div>
-              <div class="hero-photo-decoration"></div>
+              <div class="hero-photo-glow" aria-hidden="true"></div>
             </div>
           </div>
         </section>
@@ -552,9 +556,9 @@
             <div class="about-img-col reveal">
               <div class="about-photo">
                 <picture>
-                  <source srcset="./assets/IMG_7926.webp" type="image/webp" />
+                  <source srcset="./assets/Bhargav_Hero_img.webp" type="image/webp" />
                   <img
-                    src="./assets/IMG_7926.png"
+                    src="./assets/Bhargav_Hero_img.png"
                     width="480"
                     height="360"
                     loading="lazy"

@@ -3,7 +3,7 @@
    ============================================================ */
 const THEME_COLORS = {
   light: "#F6F8F5",
-  dark: "#071118"
+  dark: "#0E1111"
 };
 
 function updateMetaThemeColor(theme) {
@@ -163,16 +163,27 @@ function initActiveNav() {
 }
 
 /* ============================================================
-   TYPING EFFECT
+   TYPING EFFECT (Polished with Zero-Void Initial Load)
    ============================================================ */
 function initTyping() {
   const el = document.getElementById("typed-text");
   if (!el) return;
-  // const roles = ['Full Stack Developer', 'Java Programmer', 'Web Developer', 'Problem Solver', 'Tech Enthusiast'];
-  const roles = ["Dev", "Data Analyst", "Tech Enthusiast"];
-  let roleIdx = 0,
-    charIdx = 0,
-    deleting = false;
+
+  const roles = [
+    "Full Stack Developer",
+    "Java & Spring Boot Engineer",
+    "MERN Stack Specialist",
+    "Cloud & REST API Builder"
+  ];
+  let roleIdx = 0;
+  let charIdx = roles[0].length;
+  let deleting = false;
+
+  // The initial text "Full Stack Developer" is already in the DOM.
+  // Pause for 2.2 seconds before starting the deletion/cycling loop.
+  function start() {
+    setTimeout(tick, 2200);
+  }
 
   function tick() {
     const current = roles[roleIdx];
@@ -180,24 +191,25 @@ function initTyping() {
       el.textContent = current.slice(0, charIdx + 1);
       charIdx++;
       if (charIdx === current.length) {
-        setTimeout(tick, 1800);
+        setTimeout(tick, 2000);
         deleting = true;
         return;
       }
-      setTimeout(tick, 90);
+      setTimeout(tick, 75);
     } else {
       el.textContent = current.slice(0, charIdx - 1);
       charIdx--;
       if (charIdx === 0) {
         deleting = false;
         roleIdx = (roleIdx + 1) % roles.length;
-        setTimeout(tick, 400);
+        setTimeout(tick, 350);
         return;
       }
-      setTimeout(tick, 50);
+      setTimeout(tick, 45);
     }
   }
-  tick();
+
+  start();
 }
 
 /* ============================================================
@@ -466,37 +478,76 @@ function initSmoothScroll() {
 }
 
 /* ============================================================
-   AMBIENT BACKGROUND ROTATION (Optimized for Mobile/Battery)
+   SCROLL-REACTIVE AMBIENT BACKGROUND (Seamless Multi-Layer Parallax)
    ============================================================ */
 function initAmbientBackground() {
-  // Disable high-frequency scroll calculations on small screens or reduced-motion
-  if (
-    window.innerWidth < 768 ||
-    (window.matchMedia &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches)
-  ) {
+  const root = document.documentElement;
+  const isReducedMotion =
+    window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (isReducedMotion) {
+    root.style.setProperty("--bg-scroll-p", "0");
     return;
   }
 
-  const root = document.documentElement;
-  let lastScroll = window.scrollY;
-  let rotation = 0;
-  let ticking = false;
+  const ambientWrap = document.querySelector(".ambient-gradient");
+  if (!ambientWrap) return;
 
+  let currentP = 0;
+  let targetP = 0;
+  let rotation = 0;
+  let isTicking = false;
+
+  function calculateTarget() {
+    const docHeight =
+      Math.max(
+        document.body.scrollHeight,
+        document.documentElement.scrollHeight,
+      ) - window.innerHeight;
+    targetP = docHeight > 0 ? Math.min(Math.max(window.scrollY / docHeight, 0), 1) : 0;
+  }
+
+  function update() {
+    const diffP = targetP - currentP;
+
+    // Smooth inertia lerping (0.07 factor)
+    currentP += diffP * 0.07;
+
+    // Maintain rotation for light theme compatibility
+    rotation += diffP * 35;
+
+    ambientWrap.style.setProperty("--bg-scroll-p", currentP.toFixed(4));
+    root.style.setProperty("--ambient-rotation", rotation.toFixed(1) + "deg");
+
+    // Sleep when settled to save 100% idle CPU
+    if (Math.abs(diffP) > 0.0003) {
+      requestAnimationFrame(update);
+    } else {
+      currentP = targetP;
+      ambientWrap.style.setProperty("--bg-scroll-p", currentP.toFixed(4));
+      isTicking = false;
+    }
+  }
+
+  function onScroll() {
+    calculateTarget();
+    if (!isTicking) {
+      isTicking = true;
+      requestAnimationFrame(update);
+    }
+  }
+
+  calculateTarget();
+  currentP = targetP;
+  ambientWrap.style.setProperty("--bg-scroll-p", currentP.toFixed(4));
+
+  window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener(
-    "scroll",
+    "resize",
     () => {
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          const currentScroll = window.scrollY;
-          const diff = currentScroll - lastScroll;
-          lastScroll = currentScroll;
-          rotation += diff * 0.12;
-          root.style.setProperty("--ambient-rotation", rotation.toFixed(1) + "deg");
-          ticking = false;
-        });
-        ticking = true;
-      }
+      calculateTarget();
+      onScroll();
     },
     { passive: true },
   );

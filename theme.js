@@ -5,7 +5,7 @@
 const STORAGE_KEY = "theme";
 const THEME_COLORS = {
   light: "#F6F8F5",
-  dark: "#071118"
+  dark: "#0E1111"
 };
 
 let mediaQuery = null;

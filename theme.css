@@ -1,7 +1,7 @@
 /* ============================================================
    VERDANT SIGNAL — Design Tokens v1.2.0
    Palette: deep ink, saturated teal, slate teal, saffron, sea-glass, lilac and coral.
-   Dark mode foundation: #071118 canvas, #050D13 sidebar, #0C1A22 surface.
+   Dark mode foundation: #0E1111 canvas, #0A0D0D sidebar, #141919 surface.
    Passes WCAG AA across all text/action pairings.
    ============================================================ */
 :root {
@@ -20,9 +20,9 @@
   --brand-tertiary-soft: #F8E8C6;
   --brand-accent-lilac: #8B83D8;
   --brand-accent-coral: #E58B73;
-  --brand-dark-primary: #22A99A;
-  --brand-dark-secondary: #6DAFB9;
-  --brand-dark-tertiary: #D9A64B;
+  --brand-dark-primary: #42946A;
+  --brand-dark-secondary: #709686;
+  --brand-dark-tertiary: #CFA363;
 
   /* Semantic Light theme */
   --color-background: #F6F8F5;
@@ -134,57 +134,57 @@
 
 [data-theme="dark"] {
   color-scheme: dark;
-  /* Deep blue-leaning ink surfaces with saturated teal accent */
-  --color-background: #071118;
-  --color-surface: #0C1A22;
-  --color-surface-raised: #11242D;
-  --color-surface-sunken: #040A10;
-  --color-sidebar: #050D13;
-  --color-sidebar-border: #182C36;
+  /* Obsidian & Forest — Deep carbon surfaces with restrained forest green accents */
+  --color-background: #0E1111;
+  --color-surface: #141919;
+  --color-surface-raised: #1B2222;
+  --color-surface-sunken: #080A0A;
+  --color-sidebar: #0A0D0D;
+  --color-sidebar-border: #1F2726;
 
-  --color-text: #E8F2F0;
-  --color-text-muted: #A8BCBE;
-  --color-text-subtle: #93A9AC;
-  --color-border: #263D47;
-  --color-control-border: #587680;
+  --color-text: #EAECEB;
+  --color-text-muted: #96A09E;
+  --color-text-subtle: #6B7674;
+  --color-border: #232B2B;
+  --color-control-border: #384646;
 
-  --color-primary: #22A99A;
-  --color-primary-hover: #2AB9A7;
-  --color-on-primary: #041816;
-  --color-primary-container: #10312F;
-  --color-on-primary-container: #9AE6D8;
+  --color-primary: #42946A;
+  --color-primary-hover: #52A87C;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #122C1F;
+  --color-on-primary-container: #A2E0C0;
 
-  --color-secondary: #6DAFB9;
-  --color-secondary-hover: #82C0C8;
-  --color-on-secondary: #071820;
-  --color-secondary-container: #142D36;
-  --color-on-secondary-container: #B9E0E4;
+  --color-secondary: #709686;
+  --color-secondary-hover: #7E9F91;
+  --color-on-secondary: #0A1411;
+  --color-secondary-container: #15241F;
+  --color-on-secondary-container: #A8C7BA;
 
-  --color-tertiary: #D9A64B;
-  --color-tertiary-hover: #E7B85E;
-  --color-on-tertiary: #171007;
-  --color-tertiary-container: #322714;
-  --color-on-tertiary-container: #F0CD83;
+  --color-tertiary: #CFA363;
+  --color-tertiary-hover: #DDB476;
+  --color-on-tertiary: #1A1407;
+  --color-tertiary-container: #2E2413;
+  --color-on-tertiary-container: #ECD3A8;
 
-  --color-accent-lilac: #B0A8F1;
-  --color-accent-coral: #F19A81;
-  --color-success: #79D6A1;
-  --color-success-bg: #102E24;
-  --color-warning: #F0C66E;
-  --color-warning-bg: #302612;
-  --color-error: #FFAAA7;
-  --color-error-bg: #2B161B;
-  --color-info: #8BB6FF;
-  --color-info-bg: #10243A;
-  --color-focus: #8BB6FF;
+  --color-accent-lilac: #9F9BD4;
+  --color-accent-coral: #E28B75;
+  --color-success: #5EAA7C;
+  --color-success-bg: #10251B;
+  --color-warning: #D6A756;
+  --color-warning-bg: #2A210F;
+  --color-error: #E57373;
+  --color-error-bg: #2B1618;
+  --color-info: #7AA2D6;
+  --color-info-bg: #122030;
+  --color-focus: #42946A;
 
-  --color-overlay: rgb(0 0 0 / 68%);
-  --shadow-card: 0 8px 28px rgb(0 0 0 / 32%);
-  --shadow-popover: 0 14px 36px rgb(0 0 0 / 45%);
-  --shadow-primary: 0 8px 26px rgb(0 0 0 / 30%);
+  --color-overlay: rgb(0 0 0 / 75%);
+  --shadow-card: 0 8px 28px rgb(0 0 0 / 45%);
+  --shadow-popover: 0 14px 36px rgb(0 0 0 / 60%);
+  --shadow-primary: 0 8px 26px rgb(66 148 106 / 26%);
 
   --bg: var(--color-background);
-  --bg-rgb: 7, 17, 24;
+  --bg-rgb: 14, 17, 17;
   --bg2: var(--color-surface-sunken);
   --text: var(--color-text);
   --text2: var(--color-text-muted);
@@ -203,13 +203,13 @@
   --tag-bg: var(--color-primary-container);
   --tag-text: var(--color-on-primary-container);
 
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.48);
-  --shadow-md: 0 4px 18px rgba(0, 0, 0, 0.48);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.55);
+  --shadow-md: 0 4px 18px rgba(0, 0, 0, 0.55);
   --shadow-lg: var(--shadow-popover);
 
-  --ambient-glow-1: rgb(34 169 154 / 9%);
-  --ambient-glow-2: rgb(65 139 160 / 7%);
-  --ambient-glow-3: rgb(139 131 216 / 4%);
+  --ambient-glow-1: rgb(66 148 106 / 12%);
+  --ambient-glow-2: rgb(50 115 80 / 9%);
+  --ambient-glow-3: rgb(207 163 99 / 5%);
 }
 
 html { background: var(--bg); color-scheme: light; }

@@ -22,7 +22,8 @@ _agent/
 .windsurf/
 .qwen/
 .grok/
-.commandcode
+.commandcode/
+.hallmark/
 
 # GitHub Copilot / Agent subfolders
 .github/agents/
