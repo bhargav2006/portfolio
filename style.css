@@ -268,13 +268,16 @@ body {
   animation: ambientFloat 20s ease-in-out infinite;
 }
 
-/* In light mode, hide ambient parallax layers so light mode is 100% preserved */
-.ambient-layer {
+/* In light mode, hide ambient canvas so light mode is 100% preserved */
+.ambient-canvas {
   display: none;
 }
 
 /* ============================================================
-   DARK MODE SCROLL-REACTIVE MULTI-LAYER AMBIENT SCENE (Seamless & Bounded)
+   DARK MODE SCROLL-REACTIVE FLUID GRADIENT MESH CANVAS
+   - Stripe-inspired organic ambient fluid background
+   - 2D canvas with hardware-accelerated blur & lerped scroll reactivity
+   - 100% seamless: zero rectangular boundaries or edge banding
    ============================================================ */
 [data-theme="dark"] .ambient-gradient {
   position: fixed;
@@ -292,122 +295,30 @@ body {
   contain: strict;
 }
 
-[data-theme="dark"] .ambient-layer {
+[data-theme="dark"] .ambient-canvas {
   display: block;
   position: absolute;
-  inset: -35vmax; /* Ample 35vmax bleed ensures physical edges can never enter viewport */
+  inset: 0;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
-  will-change: transform, opacity;
-  transform-origin: center center;
-}
-
-/* Layer 1: Deep Earthen & Forest Aurora (Feathered smoothly to 100% transparency) */
-[data-theme="dark"] .ambient-layer-1 {
-  background:
-    radial-gradient(
-      ellipse 65% 55% at 22% 28%,
-      rgba(45, 105, 72, 0.14) 0%,
-      rgba(45, 105, 72, 0.08) 35%,
-      rgba(30, 75, 52, 0.03) 60%,
-      rgba(14, 17, 17, 0) 80%
-    ),
-    radial-gradient(
-      ellipse 60% 50% at 78% 72%,
-      rgba(35, 85, 60, 0.10) 0%,
-      rgba(30, 75, 52, 0.05) 40%,
-      rgba(14, 17, 17, 0) 75%
-    );
-  filter: blur(80px);
-  opacity: 0.9;
-  transform: translate3d(0, calc(var(--bg-scroll-p, 0) * -50px), 0);
-  animation: ambientFloat1 28s ease-in-out infinite;
-}
-
-/* Layer 2: Active Forest Light Column (Softly tracks reading focus) */
-[data-theme="dark"] .ambient-layer-2 {
-  background:
-    radial-gradient(
-      circle at calc(70% - var(--bg-scroll-p, 0) * 20%) calc(30% + var(--bg-scroll-p, 0) * 35%),
-      rgba(66, 148, 106, 0.15) 0%,
-      rgba(66, 148, 106, 0.07) 35%,
-      rgba(45, 105, 72, 0.02) 60%,
-      rgba(14, 17, 17, 0) 80%
-    ),
-    radial-gradient(
-      circle at calc(30% + var(--bg-scroll-p, 0) * 15%) calc(80% - var(--bg-scroll-p, 0) * 25%),
-      rgba(55, 125, 88, 0.11) 0%,
-      rgba(55, 125, 88, 0.04) 40%,
-      rgba(14, 17, 17, 0) 75%
-    );
-  filter: blur(65px);
-  opacity: 0.95;
-  transform: translate3d(calc(var(--bg-scroll-p, 0) * -45px), calc(var(--bg-scroll-p, 0) * -95px), 0);
-  animation: ambientFloat2 22s ease-in-out infinite;
-}
-
-/* Layer 3: Warm Amber & Emerald Atmospheric Veil */
-[data-theme="dark"] .ambient-layer-3 {
-  background:
-    radial-gradient(
-      circle at calc(52% + var(--bg-scroll-p, 0) * 15%) calc(16% + var(--bg-scroll-p, 0) * 60%),
-      rgba(207, 163, 99, 0.06) 0%,
-      rgba(207, 163, 99, 0.02) 35%,
-      rgba(14, 17, 17, 0) 70%
-    ),
-    radial-gradient(
-      circle at 85% 88%,
-      rgba(66, 148, 106, 0.09) 0%,
-      rgba(66, 148, 106, 0.03) 40%,
-      rgba(14, 17, 17, 0) 75%
-    );
-  filter: blur(75px);
-  opacity: calc(0.75 + var(--bg-scroll-p, 0) * 0.25);
-  transform: translate3d(calc(var(--bg-scroll-p, 0) * 35px), calc(var(--bg-scroll-p, 0) * -140px), 0) scale(calc(1 + var(--bg-scroll-p, 0) * 0.05));
-}
-
-@keyframes ambientFloat1 {
-  0%, 100% {
-    transform: translate3d(0, calc(var(--bg-scroll-p, 0) * -50px), 0);
-  }
-  50% {
-    transform: translate3d(12px, calc(var(--bg-scroll-p, 0) * -50px - 14px), 0);
-  }
-}
-
-@keyframes ambientFloat2 {
-  0%, 100% {
-    transform: translate3d(calc(var(--bg-scroll-p, 0) * -45px), calc(var(--bg-scroll-p, 0) * -95px), 0);
-  }
-  50% {
-    transform: translate3d(calc(var(--bg-scroll-p, 0) * -45px - 12px), calc(var(--bg-scroll-p, 0) * -95px + 10px), 0);
-  }
+  /* Crystal-clear 3D light ribbon fidelity with subtle optical bloom */
+  filter: drop-shadow(0 0 24px rgba(66, 148, 106, 0.28)) saturate(118%);
+  opacity: 0.98;
+  transform: translateZ(0);
+  will-change: transform;
 }
 
 @media (max-width: 768px) {
-  [data-theme="dark"] .ambient-layer {
-    inset: -20vmax;
-    animation: none;
-    will-change: auto;
-  }
-  [data-theme="dark"] .ambient-layer-1 {
-    filter: blur(45px);
-    opacity: 0.8;
-    transform: translate3d(0, calc(var(--bg-scroll-p, 0) * -30px), 0);
-  }
-  [data-theme="dark"] .ambient-layer-2 {
-    filter: blur(40px);
-    opacity: 0.85;
-    transform: translate3d(0, calc(var(--bg-scroll-p, 0) * -50px), 0);
-  }
-  [data-theme="dark"] .ambient-layer-3 {
-    display: none;
+  [data-theme="dark"] .ambient-canvas {
+    filter: blur(35px) saturate(110%);
+    opacity: 0.9;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-theme="dark"] .ambient-layer {
-    animation: none !important;
-    transform: none !important;
+  [data-theme="dark"] .ambient-canvas {
+    filter: blur(45px);
   }
 }
 
@@ -822,15 +733,27 @@ section {
 /* Scroll reveal */
 .reveal {
   opacity: 0;
-  transform: translateY(30px);
+  transform: translateY(24px);
   transition:
-    opacity 0.6s ease,
-    transform 0.6s ease;
+    opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
 }
 
 .reveal.visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-photo-glow {
+    animation: none !important;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
 }
 
 /* ============================================================
@@ -1071,14 +994,18 @@ section {
 
 .hero-photo-glow {
   position: absolute;
-  inset: -24px;
-  border-radius: 40px;
-  background: radial-gradient(circle, rgba(66, 148, 106, 0.26) 0%, rgba(66, 148, 106, 0.06) 50%, transparent 72%);
-  filter: blur(28px);
+  inset: -38px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at center, rgba(66, 148, 106, 0.38) 0%, rgba(50, 115, 80, 0.22) 38%, rgba(66, 148, 106, 0.08) 60%, transparent 75%),
+    radial-gradient(circle at 65% 35%, rgba(110, 231, 183, 0.18) 0%, transparent 50%),
+    radial-gradient(circle at 35% 75%, rgba(207, 163, 99, 0.08) 0%, transparent 55%);
+  filter: blur(32px);
   z-index: 0;
   pointer-events: none;
-  opacity: 0.85;
-  transition: opacity var(--motion-standard);
+  opacity: 0.9;
+  transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: portraitAuraPulse 7s ease-in-out infinite alternate;
 }
 
 .hero-photo-wrap:hover .hero-photo-glow {
