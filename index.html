@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en-IN">
   <head>
     <script type="application/ld+json">
@@ -20,26 +20,36 @@
     </script>
     <meta
       name="keywords"
-      content="Katakam Bhargav, Full Stack Developer, Portfolio, Java, Python, React, Node.js, Web Developer" />
+      content="Katakam Bhargav, Full Stack Developer, Portfolio, Java, Python, React, Node.js, Web Developer"
+    />
 
     <!-- THEME COLOR & ANTI-FOUC INITIALIZER -->
     <meta
       name="theme-color"
       content="#F6F8F5"
-      media="(prefers-color-scheme: light)" />
+      media="(prefers-color-scheme: light)"
+    />
     <meta
       name="theme-color"
       content="#0E1111"
-      media="(prefers-color-scheme: dark)" />
+      media="(prefers-color-scheme: dark)"
+    />
     <script>
-      (function() {
+      (function () {
         try {
           var saved = localStorage.getItem("theme");
-          var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-          var theme = saved === "dark" || saved === "light" ? saved : (prefersDark ? "dark" : "light");
+          var prefersDark =
+            window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches;
+          var theme =
+            saved === "dark" || saved === "light"
+              ? saved
+              : prefersDark
+                ? "dark"
+                : "light";
           document.documentElement.dataset.theme = theme;
           document.documentElement.setAttribute("data-theme", theme);
-        } catch(e) {}
+        } catch (e) {}
       })();
     </script>
 
@@ -48,8 +58,14 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Poppins:wght@600;700;800&display=swap"
-      rel="stylesheet" />
-    <link rel="preload" as="image" href="./assets/Bhargav_Hero_img.webp" type="image/webp" />
+      rel="stylesheet"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="./assets/Bhargav_Hero_img.webp"
+      type="image/webp"
+    />
     <link rel="stylesheet" href="theme.css" />
     <link rel="stylesheet" href="style.css" />
 
@@ -59,29 +75,35 @@
     <title>Katakam Bhargav — Full Stack Developer Portfolio</title>
     <meta
       name="description"
-      content="Portfolio of Katakam Bhargav, Full Stack Developer and Computer Science student at Swarnandhra College of Engineering and Technology." />
+      content="Portfolio of Katakam Bhargav, Full Stack Developer and Computer Science student at Swarnandhra College of Engineering and Technology."
+    />
     <meta name="author" content="Katakam Bhargav" />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://bhargav2006.github.io/portfolio/" />
     <meta
       name="google-site-verification"
-      content="idt5DNYCF0M9eD0mhk5FIcdu_sWWr55oUvGfryec9ZQ" />
+      content="idt5DNYCF0M9eD0mhk5FIcdu_sWWr55oUvGfryec9ZQ"
+    />
 
     <!-- OPEN GRAPH (Google + LinkedIn + WhatsApp) -->
     <meta property="og:type" content="website" />
     <meta
       property="og:title"
-      content="Katakam Bhargav — Full Stack Developer Portfolio" />
+      content="Katakam Bhargav — Full Stack Developer Portfolio"
+    />
     <meta
       property="og:description"
-      content="Portfolio of Katakam Bhargav, Full Stack Developer and Computer Science student at Swarnandhra College of Engineering and Technology." />
+      content="Portfolio of Katakam Bhargav, Full Stack Developer and Computer Science student at Swarnandhra College of Engineering and Technology."
+    />
     <meta
       property="og:url"
-      content="https://bhargav2006.github.io/portfolio/" />
+      content="https://bhargav2006.github.io/portfolio/"
+    />
     <meta property="og:site_name" content="Katakam Bhargav Portfolio" />
     <meta
       property="og:image"
-      content="https://bhargav2006.github.io/portfolio/assets/og.png" />
+      content="https://bhargav2006.github.io/portfolio/assets/og-image-portfolio.png"
+    />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:locale" content="en_IN" />
@@ -90,13 +112,16 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
-      content="Katakam Bhargav — Web Developer and Data Analyst Portfolio" />
+      content="Katakam Bhargav — Web Developer and Data Analyst Portfolio"
+    />
     <meta
       name="twitter:description"
-      content="Portfolio of Katakam Bhargav, Full Stack Developer and Computer Science student at Swarnandhra College of Engineering and Technology." />
+      content="Portfolio of Katakam Bhargav, Full Stack Developer and Computer Science student at Swarnandhra College of Engineering and Technology."
+    />
     <meta
       name="twitter:image"
-      content="https://bhargav2006.github.io/portfolio/assets/og.png" />
+      content="https://bhargav2006.github.io/portfolio/assets/og-image-portfolio.png"
+    />
     <meta name="twitter:creator" content="@katakam_bhargav" />
     <meta name="twitter:site" content="@katakam_bhargav" />
 
@@ -104,18 +129,22 @@
     <link
       rel="icon"
       type="image/jpeg"
-      href="https://bhargav2006.github.io/portfolio/assets/kb_logo.jpg" />
+      href="https://bhargav2006.github.io/portfolio/assets/Bhargav_KB_Logo.png"
+    />
     <link
       rel="shortcut icon"
       type="image/jpeg"
-      href="https://bhargav2006.github.io/portfolio/assets/kb_logo.jpg" />
+      href="https://bhargav2006.github.io/portfolio/assets/Bhargav_KB_Logo.png"
+    />
     <link
       rel="alternate icon"
       type="image/png"
-      href="https://bhargav2006.github.io/portfolio/assets/Bhargav_Hero_img.png" />
+      href="https://bhargav2006.github.io/portfolio/assets/Bhargav_Hero_img.png"
+    />
     <link
       rel="apple-touch-icon"
-      href="https://bhargav2006.github.io/portfolio/assets/Bhargav_Hero_img.png" />
+      href="https://bhargav2006.github.io/portfolio/assets/Bhargav_Hero_img.png"
+    />
   </head>
   <body>
     <!-- ============================================================
@@ -144,27 +173,31 @@
           <span class="loader-char" style="animation-delay: 0.84s">V</span>
         </span>
       </div>
-      <div class="loader-progress-wrap relative mt-8 flex w-[min(78vw,22rem)] items-center gap-4">
+      <div
+        class="loader-progress-wrap relative mt-8 flex w-[min(78vw,22rem)] items-center gap-4"
+      >
         <div class="loader-track h-px flex-1 overflow-hidden">
           <div
             id="loader-bar"
             class="h-full origin-left"
-            style="transform: scaleX(0)"></div>
+            style="transform: scaleX(0)"
+          ></div>
         </div>
-        <span
-          id="loader-pct"
-          class="font-mono text-xs tabular-nums"
-          >000</span
-        >
+        <span id="loader-pct" class="font-mono text-xs tabular-nums">000</span>
       </div>
       <p
-        class="loader-subtitle relative mt-4 font-mono text-[0.65rem] uppercase tracking-[0.35em]">
+        class="loader-subtitle relative mt-4 font-mono text-[0.65rem] uppercase tracking-[0.35em]"
+      >
         Portfolio
       </p>
     </div>
 
     <div class="ambient-gradient" aria-hidden="true">
-      <canvas id="ambient-canvas" class="ambient-canvas" aria-hidden="true"></canvas>
+      <canvas
+        id="ambient-canvas"
+        class="ambient-canvas"
+        aria-hidden="true"
+      ></canvas>
     </div>
 
     <!-- ============================================================
@@ -174,7 +207,8 @@
       <a
         class="mobile-nav-left mobile-home-link"
         href="#home"
-        aria-label="Go to home">
+        aria-label="Go to home"
+      >
         <div class="mobile-profile-img">
           <picture>
             <source srcset="./assets/Bhargav_Hero_img.webp" type="image/webp" />
@@ -186,7 +220,8 @@
               fetchpriority="high"
               data-loader-critical="profile"
               data-fallback='<div class="mobile-profile-initials">KB</div>'
-              alt="Katakam Bhargav" />
+              alt="Katakam Bhargav"
+            />
           </picture>
         </div>
         <span class="mobile-name">Katakam Bhargav</span>
@@ -246,7 +281,8 @@
       <a href="#contact">
         <svg viewBox="0 0 24 24">
           <path
-            d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+            d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+          />
           <polyline points="22,6 12,13 2,6" />
         </svg>
         Contact
@@ -263,7 +299,10 @@
         <div class="sidebar-profile">
           <div class="profile-img-wrap">
             <picture>
-              <source srcset="./assets/Bhargav_Hero_img.webp" type="image/webp" />
+              <source
+                srcset="./assets/Bhargav_Hero_img.webp"
+                type="image/webp"
+              />
               <img
                 src="./assets/Bhargav_Hero_img.png"
                 width="90"
@@ -272,7 +311,8 @@
                 fetchpriority="high"
                 data-loader-critical="profile"
                 data-fallback='<div class="profile-initials">KB</div>'
-                alt="Katakam Bhargav" />
+                alt="Katakam Bhargav"
+              />
             </picture>
           </div>
           <div class="sidebar-name">Katakam Bhargav</div>
@@ -283,10 +323,12 @@
               target="_blank"
               rel="noopener noreferrer"
               class="social-btn"
-              aria-label="GitHub">
+              aria-label="GitHub"
+            >
               <svg viewBox="0 0 24 24">
                 <path
-                  d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+                  d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"
+                />
               </svg>
             </a>
             <a
@@ -294,10 +336,12 @@
               target="_blank"
               rel="noopener noreferrer"
               class="social-btn"
-              aria-label="LinkedIn">
+              aria-label="LinkedIn"
+            >
               <svg viewBox="0 0 24 24">
                 <path
-                  d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                  d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"
+                />
                 <rect x="2" y="9" width="4" height="12" />
                 <circle cx="4" cy="4" r="2" />
               </svg>
@@ -305,10 +349,12 @@
             <a
               href="mailto:katakambhargav073@gmail.com"
               class="social-btn"
-              aria-label="Email">
+              aria-label="Email"
+            >
               <svg viewBox="0 0 24 24">
                 <path
-                  d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                  d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+                />
                 <polyline points="22,6 12,13 2,6" />
               </svg>
             </a>
@@ -378,7 +424,8 @@
               <a href="#contact">
                 <svg viewBox="0 0 24 24">
                   <path
-                    d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                    d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+                  />
                   <polyline points="22,6 12,13 2,6" />
                 </svg>
                 Contact
@@ -398,7 +445,6 @@
          HERO SECTION
          ============================================================ -->
         <section id="home">
-          
           <div class="hero-inner">
             <div class="hero-text">
               <div class="hero-badge">
@@ -410,7 +456,8 @@
                 <span class="name">Katakam Bhargav</span>
               </h1>
               <p class="hero-typing">
-                I'm a <span class="role" id="typed-text">Full Stack Developer</span>
+                I'm a
+                <span class="role" id="typed-text">Full Stack Developer</span>
                 <span class="cursor"></span>
               </p>
               <p class="hero-desc">
@@ -430,7 +477,8 @@
                   Get In Touch
                   <svg viewBox="0 0 24 24">
                     <path
-                      d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                      d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+                    />
                   </svg>
                 </a>
               </div>
@@ -438,7 +486,10 @@
             <div class="hero-photo-wrap">
               <div class="hero-photo">
                 <picture>
-                  <source srcset="./assets/Bhargav_Hero_img.webp" type="image/webp" />
+                  <source
+                    srcset="./assets/Bhargav_Hero_img.webp"
+                    type="image/webp"
+                  />
                   <img
                     src="./assets/Bhargav_Hero_img.png"
                     width="280"
@@ -447,7 +498,8 @@
                     fetchpriority="high"
                     data-loader-critical="profile"
                     data-fallback='<div class="hero-photo-initials">KB</div>'
-                    alt="Katakam Bhargav" />
+                    alt="Katakam Bhargav"
+                  />
                 </picture>
               </div>
               <div class="hero-photo-glow" aria-hidden="true"></div>
@@ -513,7 +565,8 @@
                   class="btn-primary"
                   data-modal="My Resume"
                   data-pdf="./assets/KATAKAM_BHARGAV_RESUME.pdf"
-                  data-loader-critical-doc="resume">
+                  data-loader-critical-doc="resume"
+                >
                   <svg
                     viewBox="0 0 24 24"
                     style="
@@ -522,9 +575,11 @@
                       fill: none;
                       stroke: currentColor;
                       stroke-width: 2;
-                    ">
+                    "
+                  >
                     <path
-                      d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                      d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+                    />
                     <polyline points="14 2 14 8 20 8" />
                   </svg>
                   View Resume
@@ -532,7 +587,8 @@
                 <a
                   href="./assets/KATAKAM_BHARGAV_RESUME.pdf"
                   class="btn-outline"
-                  download>
+                  download
+                >
                   <svg
                     viewBox="0 0 24 24"
                     style="
@@ -541,7 +597,8 @@
                       fill: none;
                       stroke: currentColor;
                       stroke-width: 2;
-                    ">
+                    "
+                  >
                     <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
                     <polyline points="7 10 12 15 17 10" />
                     <line x1="12" y1="15" x2="12" y2="3" />
@@ -554,7 +611,10 @@
             <div class="about-img-col reveal">
               <div class="about-photo">
                 <picture>
-                  <source srcset="./assets/Bhargav_Hero_img.webp" type="image/webp" />
+                  <source
+                    srcset="./assets/Bhargav_Hero_img.webp"
+                    type="image/webp"
+                  />
                   <img
                     src="./assets/Bhargav_Hero_img.png"
                     width="480"
@@ -562,7 +622,8 @@
                     loading="lazy"
                     decoding="async"
                     data-fallback='<div class="about-photo-placeholder">KB</div>'
-                    alt="Katakam Bhargav portrait" />
+                    alt="Katakam Bhargav portrait"
+                  />
                 </picture>
               </div>
               <div class="about-stats">
@@ -872,14 +933,18 @@
             <div class="project-card reveal">
               <div class="project-img">
                 <picture>
-                  <source srcset="./assets/projects/mini-trello.webp" type="image/webp" />
+                  <source
+                    srcset="./assets/projects/mini-trello.webp"
+                    type="image/webp"
+                  />
                   <img
                     src="./assets/projects/mini-trello.png"
                     width="600"
                     height="338"
                     loading="lazy"
                     decoding="async"
-                    alt="mini-Trello" />
+                    alt="mini-Trello"
+                  />
                 </picture>
               </div>
               <div class="project-body">
@@ -904,7 +969,8 @@
                     href="https://github.com/bhargav2006/mini-Trello"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="project-link">
+                    class="project-link"
+                  >
                     View Project
                     <svg viewBox="0 0 24 24">
                       <line x1="5" y1="12" x2="19" y2="12" />
@@ -915,11 +981,13 @@
                     href="https://mini-trello-0502.vercel.app/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="project-link">
+                    class="project-link"
+                  >
                     Live Demo
                     <svg viewBox="0 0 24 24">
                       <path
-                        d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                        d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
+                      />
                       <polyline points="15 3 21 3 21 9" />
                       <line x1="10" y1="14" x2="21" y2="3" />
                     </svg>
@@ -937,7 +1005,8 @@
                   height="338"
                   loading="lazy"
                   decoding="async"
-                  alt="Personal Budget Tracker" />
+                  alt="Personal Budget Tracker"
+                />
               </div>
               <div class="project-body">
                 <h3 class="project-title">Personal Budget Tracker</h3>
@@ -960,7 +1029,8 @@
                     href="https://github.com/bhargav2006/Personal-Budget-Tracker"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="project-link">
+                    class="project-link"
+                  >
                     View Project
                     <svg viewBox="0 0 24 24">
                       <line x1="5" y1="12" x2="19" y2="12" />
@@ -971,11 +1041,13 @@
                     href="https://personal-budget-tracker-bice.vercel.app/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="project-link">
+                    class="project-link"
+                  >
                     Live Demo
                     <svg viewBox="0 0 24 24">
                       <path
-                        d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                        d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
+                      />
                       <polyline points="15 3 21 3 21 9" />
                       <line x1="10" y1="14" x2="21" y2="3" />
                     </svg>
@@ -988,14 +1060,18 @@
             <div class="project-card reveal">
               <div class="project-img">
                 <picture>
-                  <source srcset="./assets/projects/StocksApp.webp" type="image/webp" />
+                  <source
+                    srcset="./assets/projects/StocksApp.webp"
+                    type="image/webp"
+                  />
                   <img
                     src="./assets/projects/StocksApp.png"
                     width="600"
                     height="338"
                     loading="lazy"
                     decoding="async"
-                    alt="StocksApp" />
+                    alt="StocksApp"
+                  />
                 </picture>
               </div>
               <div class="project-body">
@@ -1017,7 +1093,8 @@
                     href="https://github.com/bhargav2006/StocksApp"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="project-link">
+                    class="project-link"
+                  >
                     View Project
                     <svg viewBox="0 0 24 24">
                       <line x1="5" y1="12" x2="19" y2="12" />
@@ -1028,11 +1105,13 @@
                     href="https://bhargav2006.github.io/StocksApp/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="project-link">
+                    class="project-link"
+                  >
                     Live Demo
                     <svg viewBox="0 0 24 24">
                       <path
-                        d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                        d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
+                      />
                       <polyline points="15 3 21 3 21 9" />
                       <line x1="10" y1="14" x2="21" y2="3" />
                     </svg>
@@ -1045,14 +1124,18 @@
             <div class="project-card reveal">
               <div class="project-img">
                 <picture>
-                  <source srcset="./assets/projects/React_ToDo.webp" type="image/webp" />
+                  <source
+                    srcset="./assets/projects/React_ToDo.webp"
+                    type="image/webp"
+                  />
                   <img
                     src="./assets/projects/React_ToDo.png"
                     width="600"
                     height="338"
                     loading="lazy"
                     decoding="async"
-                    alt="Simple React ToDo Application" />
+                    alt="Simple React ToDo Application"
+                  />
                 </picture>
               </div>
               <div class="project-body">
@@ -1073,7 +1156,8 @@
                     href="https://github.com/bhargav2006/simple_ReactTODO"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="project-link">
+                    class="project-link"
+                  >
                     View Project
                     <svg viewBox="0 0 24 24">
                       <line x1="5" y1="12" x2="19" y2="12" />
@@ -1084,11 +1168,13 @@
                     href="https://simple-react-todo-virid.vercel.app/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="project-link">
+                    class="project-link"
+                  >
                     Live Demo
                     <svg viewBox="0 0 24 24">
                       <path
-                        d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                        d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
+                      />
                       <polyline points="15 3 21 3 21 9" />
                       <line x1="10" y1="14" x2="21" y2="3" />
                     </svg>
@@ -1101,14 +1187,18 @@
             <div class="project-card reveal">
               <div class="project-img">
                 <picture>
-                  <source srcset="./assets/projects/ToDo_Backend.webp" type="image/webp" />
+                  <source
+                    srcset="./assets/projects/ToDo_Backend.webp"
+                    type="image/webp"
+                  />
                   <img
                     src="./assets/projects/ToDo_Backend.png"
                     width="600"
                     height="338"
                     loading="lazy"
                     decoding="async"
-                    alt="ToDo Application Backend" />
+                    alt="ToDo Application Backend"
+                  />
                 </picture>
               </div>
               <div class="project-body">
@@ -1131,7 +1221,8 @@
                     href="https://github.com/bhargav2006/ToDo_Backend"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="project-link">
+                    class="project-link"
+                  >
                     View Project
                     <svg viewBox="0 0 24 24">
                       <line x1="5" y1="12" x2="19" y2="12" />
@@ -1175,10 +1266,12 @@
                 <button
                   class="cert-btn"
                   data-modal="AWS Certified Cloud Practitioner"
-                  data-pdf="./assets/cirtifications/AWS_Certified_Cloud_Practitioner.pdf">
+                  data-pdf="./assets/cirtifications/AWS_Certified_Cloud_Practitioner.pdf"
+                >
                   <svg viewBox="0 0 24 24">
                     <path
-                      d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                      d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+                    />
                     <polyline points="14 2 14 8 20 8" />
                   </svg>
                   Preview
@@ -1187,10 +1280,12 @@
                   class="cert-btn cert-btn-secondary"
                   href="https://cp.certmetrics.com/amazon/en/public/verify/credential/4157cfcd6f774c2c9343686c240c3094"
                   target="_blank"
-                  rel="noopener noreferrer">
+                  rel="noopener noreferrer"
+                >
                   <svg viewBox="0 0 24 24">
                     <path
-                      d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                      d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
+                    />
                     <polyline points="15 3 21 3 21 9" />
                     <line x1="10" y1="14" x2="21" y2="3" />
                   </svg>
@@ -1208,7 +1303,9 @@
                   <polyline points="2 12 12 17 22 12" />
                 </svg>
               </div>
-              <div class="cert-title">Frontend Developer (React) Certificate</div>
+              <div class="cert-title">
+                Frontend Developer (React) Certificate
+              </div>
               <div class="cert-meta">
                 <span class="cert-issuer">HackerRank</span>
                 <span class="cert-date">Sep 2026</span>
@@ -1218,10 +1315,12 @@
                 <button
                   class="cert-btn"
                   data-modal="Frontend Developer (React) Certificate"
-                  data-pdf="./assets/cirtifications/Frontend_Developer_React_Certificate.pdf">
+                  data-pdf="./assets/cirtifications/Frontend_Developer_React_Certificate.pdf"
+                >
                   <svg viewBox="0 0 24 24">
                     <path
-                      d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                      d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+                    />
                     <polyline points="14 2 14 8 20 8" />
                   </svg>
                   Preview
@@ -1230,10 +1329,12 @@
                   class="cert-btn cert-btn-secondary"
                   href="https://www.hackerrank.com/certificates/4ce5a64de52f"
                   target="_blank"
-                  rel="noopener noreferrer">
+                  rel="noopener noreferrer"
+                >
                   <svg viewBox="0 0 24 24">
                     <path
-                      d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                      d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
+                    />
                     <polyline points="15 3 21 3 21 9" />
                     <line x1="10" y1="14" x2="21" y2="3" />
                   </svg>
@@ -1255,15 +1356,19 @@
                 <span class="cert-issuer">Infosys Springboard</span>
                 <span class="cert-date">Sep 2026</span>
               </div>
-              <div class="cert-id">ID: 9e45cea3-ccf2-4bdb-94c0-7ab3e915e13e</div>
+              <div class="cert-id">
+                ID: 9e45cea3-ccf2-4bdb-94c0-7ab3e915e13e
+              </div>
               <div class="cert-actions">
                 <button
                   class="cert-btn"
                   data-modal="Java Developer Certification"
-                  data-pdf="./assets/cirtifications/Java_Developer_Certification_Infosys.pdf">
+                  data-pdf="./assets/cirtifications/Java_Developer_Certification_Infosys.pdf"
+                >
                   <svg viewBox="0 0 24 24">
                     <path
-                      d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                      d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+                    />
                     <polyline points="14 2 14 8 20 8" />
                   </svg>
                   Preview
@@ -1272,10 +1377,12 @@
                   class="cert-btn cert-btn-secondary"
                   href="https://infyspringboard.onwingspan.com/public-assets/infosysheadstart/cert/lex_auth_013193384540020736264_shared/9e45cea3-ccf2-4bdb-94c0-7ab3e915e13e.pdf"
                   target="_blank"
-                  rel="noopener noreferrer">
+                  rel="noopener noreferrer"
+                >
                   <svg viewBox="0 0 24 24">
                     <path
-                      d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                      d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
+                    />
                     <polyline points="15 3 21 3 21 9" />
                     <line x1="10" y1="14" x2="21" y2="3" />
                   </svg>
@@ -1303,10 +1410,12 @@
                 <button
                   class="cert-btn"
                   data-modal="SQL (Intermediate) Certificate"
-                  data-pdf="./assets/cirtifications/SQL_Intermediate_Certificate.pdf">
+                  data-pdf="./assets/cirtifications/SQL_Intermediate_Certificate.pdf"
+                >
                   <svg viewBox="0 0 24 24">
                     <path
-                      d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                      d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+                    />
                     <polyline points="14 2 14 8 20 8" />
                   </svg>
                   Preview
@@ -1315,10 +1424,12 @@
                   class="cert-btn cert-btn-secondary"
                   href="https://www.hackerrank.com/certificates/9c15a0372017"
                   target="_blank"
-                  rel="noopener noreferrer">
+                  rel="noopener noreferrer"
+                >
                   <svg viewBox="0 0 24 24">
                     <path
-                      d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                      d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
+                    />
                     <polyline points="15 3 21 3 21 9" />
                     <line x1="10" y1="14" x2="21" y2="3" />
                   </svg>
@@ -1344,10 +1455,12 @@
                 <button
                   class="cert-btn"
                   data-modal="Web Dev Intern at R.K.InfoSystems"
-                  data-pdf="./assets/cirtifications/Bhargav_RK_Info_Systems_OL.png">
+                  data-pdf="./assets/cirtifications/Bhargav_RK_Info_Systems_OL.png"
+                >
                   <svg viewBox="0 0 24 24">
                     <path
-                      d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                      d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+                    />
                     <polyline points="14 2 14 8 20 8" />
                   </svg>
                   Preview
@@ -1386,10 +1499,12 @@
                 <button
                   class="cert-btn"
                   data-modal="Python 101 for Data Science"
-                  data-pdf="./assets/cirtifications/Python_101_for_Data_Science.pdf">
+                  data-pdf="./assets/cirtifications/Python_101_for_Data_Science.pdf"
+                >
                   <svg viewBox="0 0 24 24">
                     <path
-                      d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                      d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+                    />
                     <polyline points="14 2 14 8 20 8" />
                   </svg>
                   Preview
@@ -1398,10 +1513,12 @@
                   class="cert-btn cert-btn-secondary"
                   href="https://courses.cognitiveclass.ai/certificates/0c30761584c0401b970a9e4befe5e183"
                   target="_blank"
-                  rel="noopener noreferrer">
+                  rel="noopener noreferrer"
+                >
                   <svg viewBox="0 0 24 24">
                     <path
-                      d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                      d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
+                    />
                     <polyline points="15 3 21 3 21 9" />
                     <line x1="10" y1="14" x2="21" y2="3" />
                   </svg>
@@ -1426,10 +1543,12 @@
                 <button
                   class="cert-btn"
                   data-modal="Data Visualization Using Python"
-                  data-pdf="./assets/cirtifications/Data_Visualization_Using_Python.pdf">
+                  data-pdf="./assets/cirtifications/Data_Visualization_Using_Python.pdf"
+                >
                   <svg viewBox="0 0 24 24">
                     <path
-                      d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                      d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+                    />
                     <polyline points="14 2 14 8 20 8" />
                   </svg>
                   Preview
@@ -1438,10 +1557,12 @@
                   class="cert-btn cert-btn-secondary"
                   href="https://www.credly.com/badges/859167ee-cb2e-4c4f-8c35-e96d195deac5"
                   target="_blank"
-                  rel="noopener noreferrer">
+                  rel="noopener noreferrer"
+                >
                   <svg viewBox="0 0 24 24">
                     <path
-                      d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                      d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
+                    />
                     <polyline points="15 3 21 3 21 9" />
                     <line x1="10" y1="14" x2="21" y2="3" />
                   </svg>
@@ -1466,10 +1587,12 @@
                 <button
                   class="cert-btn"
                   data-modal="Data Analysis with Python"
-                  data-pdf="./assets/cirtifications/Data_Analysis_with_Python.pdf">
+                  data-pdf="./assets/cirtifications/Data_Analysis_with_Python.pdf"
+                >
                   <svg viewBox="0 0 24 24">
                     <path
-                      d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                      d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+                    />
                     <polyline points="14 2 14 8 20 8" />
                   </svg>
                   Preview
@@ -1478,10 +1601,12 @@
                   class="cert-btn cert-btn-secondary"
                   href="https://courses.cognitiveclass.ai/certificates/e0f3566951e949b480a096768cc7917f"
                   target="_blank"
-                  rel="noopener noreferrer">
+                  rel="noopener noreferrer"
+                >
                   <svg viewBox="0 0 24 24">
                     <path
-                      d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                      d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
+                    />
                     <polyline points="15 3 21 3 21 9" />
                     <line x1="10" y1="14" x2="21" y2="3" />
                   </svg>
@@ -1508,10 +1633,12 @@
                 <button
                   class="cert-btn"
                   data-modal="AWS Academy Graduate - AWS Academy Data Engineering"
-                  data-pdf="./assets/cirtifications/AWS_Academy_Graduate-Data_Engineering-Training_Badge.pdf">
+                  data-pdf="./assets/cirtifications/AWS_Academy_Graduate-Data_Engineering-Training_Badge.pdf"
+                >
                   <svg viewBox="0 0 24 24">
                     <path
-                      d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                      d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+                    />
                     <polyline points="14 2 14 8 20 8" />
                   </svg>
                   Preview
@@ -1520,10 +1647,12 @@
                   class="cert-btn cert-btn-secondary"
                   href="https://www.credly.com/badges/67e09602-6143-489d-a71d-70278a23b9e9"
                   target="_blank"
-                  rel="noopener noreferrer">
+                  rel="noopener noreferrer"
+                >
                   <svg viewBox="0 0 24 24">
                     <path
-                      d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                      d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
+                    />
                     <polyline points="15 3 21 3 21 9" />
                     <line x1="10" y1="14" x2="21" y2="3" />
                   </svg>
@@ -1559,7 +1688,8 @@
                     <a
                       href="https://maps.google.com/?cid=18313922350827072918&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAEYASAB&hl=en&gl=IN&source=embed"
                       target="_blank"
-                      rel="noopener noreferrer">
+                      rel="noopener noreferrer"
+                    >
                       Palakollu, West Godavari, Andhra Pradesh, India, 534260.
                     </a>
                   </div>
@@ -1570,7 +1700,8 @@
                 <div class="contact-icon">
                   <svg viewBox="0 0 24 24">
                     <path
-                      d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.62 3.44 2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.8a16 16 0 0 0 6.29 6.29l.96-.96a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                      d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.62 3.44 2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.8a16 16 0 0 0 6.29 6.29l.96-.96a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+                    />
                   </svg>
                 </div>
                 <div>
@@ -1585,7 +1716,8 @@
                 <div class="contact-icon">
                   <svg viewBox="0 0 24 24">
                     <path
-                      d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                      d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+                    />
                     <polyline points="22,6 12,13 2,6" />
                   </svg>
                 </div>
@@ -1603,7 +1735,8 @@
                 <div class="contact-icon">
                   <svg viewBox="0 0 24 24">
                     <path
-                      d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                      d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"
+                    />
                     <rect x="2" y="9" width="4" height="12" />
                     <circle cx="4" cy="4" r="2" />
                   </svg>
@@ -1628,7 +1761,8 @@
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d30601.67652937741!2d81.72927995!3d16.51551445!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a37dafa23f8abc1%3A0xfe281f58c5226d96!2sPalakollu%2C%20Andhra%20Pradesh!5e0!3m2!1sen!2sin!4v1774178576448!5m2!1sen!2sin"
                 allowfullscreen=""
                 loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade">
+                referrerpolicy="no-referrer-when-downgrade"
+              >
               </iframe>
             </div>
           </div>
@@ -1689,18 +1823,21 @@
             class="modal-pdf"
             id="modal-pdf"
             title="PDF Preview"
-            src=""></iframe>
+            src=""
+          ></iframe>
           <div class="modal-image-wrap" id="modal-image-wrap">
             <img
               class="modal-image"
               id="modal-image"
               alt="Certificate Preview"
-              src="" />
+              src=""
+            />
           </div>
           <div class="modal-placeholder" id="modal-placeholder">
             <svg viewBox="0 0 24 24">
               <path
-                d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+              />
               <polyline points="14 2 14 8 20 8" />
               <line x1="16" y1="13" x2="8" y2="13" />
               <line x1="16" y1="17" x2="8" y2="17" />
