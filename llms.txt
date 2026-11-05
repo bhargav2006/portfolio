@@ -1,0 +1,43 @@
+# Katakam Bhargav — Portfolio
+
+> Full Stack Developer specializing in Java Spring Boot and the MERN stack (MongoDB, Express.js, React, Node.js). Experienced in real-time architectures with Socket.IO, relational database systems (MySQL, PostgreSQL), and cloud deployments.
+
+## Core Information
+- **Name:** Katakam Bhargav
+- **Title:** Full Stack Developer | Java & MERN Specialist
+- **Website:** https://bhargav2006.github.io/portfolio/
+- **GitHub:** https://github.com/bhargav2006
+- **LinkedIn:** https://www.linkedin.com/in/katakam-bhargav
+- **Resume:** https://bhargav2006.github.io/portfolio/assets/KATAKAM_BHARGAV_RESUME.pdf
+
+## Technical Expertise
+- **Languages:** Java, JavaScript (ES6+), SQL, HTML5, CSS3
+- **Backend Frameworks:** Java Spring Boot, Spring Data JPA, Hibernate, Node.js, Express.js, RESTful APIs, Microservices Architecture
+- **Frontend Frameworks & Libraries:** React.js, Vite, Bootstrap, Tailwind CSS, Responsive Design, Web Performance Optimization
+- **Databases & Storage:** MySQL, PostgreSQL, MongoDB, SQLite (WASM), localStorage
+- **Real-Time & Networking:** Socket.IO, WebSocket, Axios, Fetch API
+- **DevOps, Cloud & Tools:** Git, GitHub, GitHub Pages, Vercel, Postman, Maven, VS Code, IntelliJ IDEA
+
+## Key Projects
+- **mini-Trello:** Full-stack collaborative task management platform with real-time sync via Socket.IO, secure JWT authentication, and REST APIs (React, Express.js, MongoDB).
+  - Code: https://github.com/bhargav2006/mini-Trello
+  - Live: https://mini-trello-0502.vercel.app/
+- **Personal Budget Tracker:** Client-side privacy-first financial dashboard with SQLite running in-browser via WebAssembly and localStorage persistence (React, SQLite WASM).
+  - Code: https://github.com/bhargav2006/Personal-Budget-Tracker
+  - Live: https://personal-budget-tracker-0502.vercel.app/
+- **StocksApp:** Responsive financial dashboard displaying real-time stock market data and company profiles using Finnhub REST API (React, Bootstrap).
+  - Code: https://github.com/bhargav2006/StocksApp
+  - Live: https://bhargav2006.github.io/StocksApp/
+- **Simple React ToDo Application:** Clean task workflow application with real-time toast feedback and local state persistence (React, Bootstrap, React Toastify).
+  - Code: https://github.com/bhargav2006/simple_ReactTODO
+  - Live: https://simple-react-todo-virid.vercel.app/
+- **ToDo Application Backend:** Enterprise-grade RESTful API service for task management featuring layered service architecture, Spring Data JPA, and H2/MySQL persistence (Java Spring Boot, Maven).
+  - Code: https://github.com/bhargav2006/ToDo_Backend
+
+## Education & Certifications
+- **Education:** Bachelor of Technology (B.Tech) in Computer Science & Engineering from Geetanjali College of Engineering and Technology (CGPA: 8.86/10, 2023–2027).
+- **Certifications:**
+  - AWS Certified Cloud Practitioner
+  - AWS Academy Graduate — Data Engineering
+  - Tata Data Visualisation: Empowering Business with Effective Insights (Forage)
+

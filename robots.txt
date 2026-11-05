@@ -1,0 +1,37 @@
+# Katakam Bhargav — Portfolio robots.txt
+# Canonical URL: https://bhargav2006.github.io/portfolio/
+
+User-agent: *
+Allow: /
+
+# Dedicated AI Search Engine Crawlers
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+# XML Sitemap Location
+Sitemap: https://bhargav2006.github.io/portfolio/sitemap.xml
+
