@@ -5,10 +5,10 @@
 ## Core Information
 - **Name:** Katakam Bhargav
 - **Title:** Full Stack Developer | Java & MERN Specialist
-- **Website:** https://bhargav2006.github.io/portfolio/
+- **Website:** https://bhargavkatakam.me/
 - **GitHub:** https://github.com/bhargav2006
 - **LinkedIn:** https://www.linkedin.com/in/katakam-bhargav
-- **Resume:** https://bhargav2006.github.io/portfolio/assets/KATAKAM_BHARGAV_RESUME.pdf
+- **Resume:** https://bhargavkatakam.me/assets/KATAKAM_BHARGAV_RESUME.pdf
 
 ## Technical Expertise
 - **Languages:** Java, JavaScript (ES6+), SQL, HTML5, CSS3

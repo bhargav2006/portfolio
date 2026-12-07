@@ -1,5 +1,5 @@
 # Katakam Bhargav — Portfolio robots.txt
-# Canonical URL: https://bhargav2006.github.io/portfolio/
+# Canonical URL: https://bhargavkatakam.me/
 
 User-agent: *
 Allow: /
@@ -33,5 +33,5 @@ User-agent: CCBot
 Allow: /
 
 # XML Sitemap Location
-Sitemap: https://bhargav2006.github.io/portfolio/sitemap.xml
+Sitemap: https://bhargavkatakam.me/sitemap.xml
 
